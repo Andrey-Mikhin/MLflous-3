@@ -1,0 +1,5235 @@
+{
+  "traceID": "7be3d0fa168f44aecbf351a03230c142",
+  "spans": [
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "278fed7a74199967",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218849715,
+      "duration": 100,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "8a77764a47cf4abc",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219167165,
+      "duration": 41,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "9c241c169ff3e3ba",
+      "operationName": "tool.search_knowledge",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216288581,
+      "duration": 743806,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "nimbusdesk"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "tool.args",
+          "type": "string",
+          "value": "{\"query\": \"лимит размера файла загрузки Team\"}"
+        },
+        {
+          "key": "tool.name",
+          "type": "string",
+          "value": "search_knowledge"
+        },
+        {
+          "key": "tool.result_size",
+          "type": "int64",
+          "value": 6137
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ba00918621f1d164",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218671452,
+      "duration": 14,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ed5321f468a669e3",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218759292,
+      "duration": 85,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "929341254c5abe03",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218935956,
+      "duration": 27,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "17ddb260f6613120",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219141743,
+      "duration": 16,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "e5f28e19be1baa95",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218957510,
+      "duration": 14,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ecdb3156c07e7c64",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218660160,
+      "duration": 104,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "29499c6b60470602",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218714664,
+      "duration": 41,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "263e6acf38f17b61",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216286734,
+      "duration": 29,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "0862e01357dca99c",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218616798,
+      "duration": 16,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "0afee619b3385fa6",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218627364,
+      "duration": 55,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "cd384ac5481fae80",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218839155,
+      "duration": 15,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d7b6156e8502e2d5",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218882222,
+      "duration": 63,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "53bbbe41c7385de8",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080213828472,
+      "duration": 20,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.request"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "bacf986cce18410c",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080213864674,
+      "duration": 50,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.start"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "6ab8e7f591801d22",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218594652,
+      "duration": 53,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "fb539de1aaa576fa",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218747945,
+      "duration": 128,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "57ce3823d48485b8",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218817401,
+      "duration": 18,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "fea6ea699a7fb695",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219076866,
+      "duration": 42,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "64d9ed10167c9a20",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219087776,
+      "duration": 10,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "4120a118ac57f05d",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080217032531,
+      "duration": 91,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d586189fee0426e7",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219033688,
+      "duration": 17,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "aa4088e5fad228e6",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219066384,
+      "duration": 16,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "447d32d9a2bd65bc",
+      "operationName": "llm.call",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080215734559,
+      "duration": 496893,
+      "tags": [
+        {
+          "key": "llm.call_index",
+          "type": "int64",
+          "value": 1
+        },
+        {
+          "key": "llm.has_tool_calls",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "key": "llm.input_tokens",
+          "type": "int64",
+          "value": 941
+        },
+        {
+          "key": "llm.max_tokens",
+          "type": "int64",
+          "value": 800
+        },
+        {
+          "key": "llm.model",
+          "type": "string",
+          "value": "gemma-4-31b-it"
+        },
+        {
+          "key": "llm.output_tokens",
+          "type": "int64",
+          "value": 29
+        },
+        {
+          "key": "llm.prompt_version",
+          "type": "string",
+          "value": "baseline-v1"
+        },
+        {
+          "key": "llm.temperature",
+          "type": "float64",
+          "value": 0.1
+        },
+        {
+          "key": "llm.total_tokens",
+          "type": "int64",
+          "value": 970
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "nimbusdesk"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "9d1ae789e21d771a",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218946769,
+      "duration": 13,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ebec8509479dc31d",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218562286,
+      "duration": 18,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "0e699ce7527fd8aa",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218725541,
+      "duration": 76,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ce0ce8ac7f6f5989",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218817151,
+      "duration": 84,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b802f9fa1c38e4af",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080215754821,
+      "duration": 3412681,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.disconnect"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": [
+        "clock skew adjustment disabled; not applying calculated delta of -963.743711ms"
+      ]
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "2ebbbe3fa8748edf",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216231666,
+      "duration": 63,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "abf3a0441cd0452b",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218692842,
+      "duration": 15,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "bed15c094eb7c178",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218737149,
+      "duration": 50,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "339fea7d86ef692e",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218784262,
+      "duration": 20,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b13d9755faaf5571",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218903607,
+      "duration": 52,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d99cc6d6ae2f1bd3",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219077004,
+      "duration": 34,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "46e1a1e98b58853c",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219141535,
+      "duration": 64,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "0b0da8deb2e3d2ca",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218946587,
+      "duration": 57,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d0e78c974461ce22",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218968213,
+      "duration": 86,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "9f6e2a8a292b5003",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219098266,
+      "duration": 41,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "5be1797381ad497f",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218562089,
+      "duration": 59,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "2acd6953a8a3ba78",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218594834,
+      "duration": 18,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "cee4539b83a764d6",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218638232,
+      "duration": 48,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "8cb84bea99c8379c",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218860615,
+      "duration": 9,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "065f61714b998535",
+      "operationName": "tool.get_account",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216232069,
+      "duration": 54153,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "nimbusdesk"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "tool.args",
+          "type": "string",
+          "value": "{}"
+        },
+        {
+          "key": "tool.name",
+          "type": "string",
+          "value": "get_account"
+        },
+        {
+          "key": "tool.result_size",
+          "type": "int64",
+          "value": 124
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "4b48b02e7fd987e1",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218773153,
+      "duration": 11,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "8bd207ef84ccf564",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218795289,
+      "duration": 106,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "77937b428f2720ff",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218828158,
+      "duration": 13,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "cdcf04f306cfd5d5",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218978910,
+      "duration": 61,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b5c7a5920f6dd37f",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219000934,
+      "duration": 21,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b6a4d92b34564b51",
+      "operationName": "POST",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "c826abe67126cbcb"
+        }
+      ],
+      "startTime": 1797080217023534,
+      "duration": 6666,
+      "tags": [
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://localhost:6333/collections/knowledge/points/query"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.httpx"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "27600451da827f17",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218551374,
+      "duration": 42,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "c163712355b82639",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218827968,
+      "duration": 51,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "cd6670accb671d12",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218957313,
+      "duration": 58,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "dc48c26eb2dba88e",
+      "operationName": "POST /chat/stream",
+      "references": [],
+      "startTime": 1797080213827574,
+      "duration": 5339688,
+      "tags": [
+        {
+          "key": "http.flavor",
+          "type": "string",
+          "value": "1.1"
+        },
+        {
+          "key": "http.host",
+          "type": "string",
+          "value": "127.0.0.1:8000"
+        },
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.route",
+          "type": "string",
+          "value": "/chat/stream"
+        },
+        {
+          "key": "http.scheme",
+          "type": "string",
+          "value": "http"
+        },
+        {
+          "key": "http.server_name",
+          "type": "string",
+          "value": "localhost:8000"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "http.target",
+          "type": "string",
+          "value": "/chat/stream"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://localhost:8000/chat/stream"
+        },
+        {
+          "key": "http.user_agent",
+          "type": "string",
+          "value": "python-httpx/0.29.0"
+        },
+        {
+          "key": "net.host.port",
+          "type": "int64",
+          "value": 8000
+        },
+        {
+          "key": "net.peer.ip",
+          "type": "string",
+          "value": "127.0.0.1"
+        },
+        {
+          "key": "net.peer.port",
+          "type": "int64",
+          "value": 50706
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "2d0d20445c1dbeee",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218860461,
+      "duration": 42,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "40bcce0dbbf56116",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218892854,
+      "duration": 54,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "7475f06493fcf43e",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218903795,
+      "duration": 15,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "37f15eef3480179c",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218989812,
+      "duration": 13,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "85958b51c175c257",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219108904,
+      "duration": 43,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "0b72469ba2c77822",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218795632,
+      "duration": 22,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "9bf6b8e2d8b4d576",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218572835,
+      "duration": 53,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "a5130581eeea76a0",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218649252,
+      "duration": 46,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "af97cc1dbf2ef4c6",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218714804,
+      "duration": 10,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "65ea83481880eab8",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218773014,
+      "duration": 42,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "20e1832139762f8a",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218893039,
+      "duration": 15,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "53a5cd3ca093b6c3",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219055392,
+      "duration": 68,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "aaf2c110850a886a",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219055635,
+      "duration": 19,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "8529fcf2b5f32f08",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218703658,
+      "duration": 83,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "22d90e1ea39b7f0e",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218979157,
+      "duration": 16,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ca58606e6d39bebd",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219022439,
+      "duration": 13,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "fc03a2e774c7910f",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218725783,
+      "duration": 18,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "9456dbdea79b6ee7",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218649013,
+      "duration": 54,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "86ce43d37e7c6a1a",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219130540,
+      "duration": 15,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "1e8bcbbbe645d0f8",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216231885,
+      "duration": 12,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "f6ff24b4d61fd9ca",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218583840,
+      "duration": 102,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "81ef5b8a2cbbbaff",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219044578,
+      "duration": 89,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ea606feb4162d713",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219109045,
+      "duration": 9,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "7e39ba241c29c13a",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218989659,
+      "duration": 40,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d9ffac0a0afd3f17",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218616577,
+      "duration": 74,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "405ea7a4d2075959",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218704052,
+      "duration": 31,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "dd2e176fca3052ed",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218551569,
+      "duration": 7,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "e26b2b57079931bc",
+      "operationName": "GET",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "065f61714b998535"
+        }
+      ],
+      "startTime": 1797080216261727,
+      "duration": 23450,
+      "tags": [
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "GET"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://localhost:8001/account"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.httpx"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "a7b760d1a820e555",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216288461,
+      "duration": 9,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ab2f5fea475db0a5",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218914489,
+      "duration": 10,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "dbf1b5237f93c8cd",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218638444,
+      "duration": 20,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "48ac7463a242c7ac",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218682140,
+      "duration": 9,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "a05b9b03c5c36169",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218692651,
+      "duration": 55,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "15c5c481561d7e9b",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219011792,
+      "duration": 24,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "6981ba35da701e6c",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218584061,
+      "duration": 15,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "2cf39e0ffa40077b",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218783954,
+      "duration": 95,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "37ff4df6584401c7",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219119755,
+      "duration": 16,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "8109cfee5e329f0e",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218871333,
+      "duration": 13,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "38c6ad51393e9e31",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216287255,
+      "duration": 108,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "8af7df5306b857d7",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218605575,
+      "duration": 121,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "0980a1f47c2b9dc8",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218748341,
+      "duration": 23,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "6d50bedb8826c76a",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218806538,
+      "duration": 14,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "deb85cc2028e7f62",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218849978,
+      "duration": 16,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ab4a62ac695ebd2a",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218925007,
+      "duration": 58,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "8779e94d178c2567",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219011581,
+      "duration": 58,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "90c434993465007c",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219152450,
+      "duration": 40,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d6896fe14220865d",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218573045,
+      "duration": 20,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "c0b590c46d600991",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218914341,
+      "duration": 44,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "3ed217256f8b0418",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219022277,
+      "duration": 42,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "22a3e3c95f04c0d0",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219044851,
+      "duration": 12,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "87558f33fd65cfca",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219098405,
+      "duration": 10,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "6f3f3e8ecc94988f",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216286510,
+      "duration": 12,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "c826abe67126cbcb",
+      "operationName": "rag.search",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "9c241c169ff3e3ba"
+        }
+      ],
+      "startTime": 1797080216985278,
+      "duration": 47039,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "nimbusdesk"
+        },
+        {
+          "key": "rag.hit.0.document_id",
+          "type": "string",
+          "value": "upload_limits"
+        },
+        {
+          "key": "rag.hit.0.score",
+          "type": "float64",
+          "value": 0.7604238
+        },
+        {
+          "key": "rag.hit.0.suspicious",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "key": "rag.hit.0.version",
+          "type": "int64",
+          "value": 2
+        },
+        {
+          "key": "rag.hit.1.document_id",
+          "type": "string",
+          "value": "storage_quota"
+        },
+        {
+          "key": "rag.hit.1.score",
+          "type": "float64",
+          "value": 0.64764893
+        },
+        {
+          "key": "rag.hit.1.suspicious",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "key": "rag.hit.1.version",
+          "type": "int64",
+          "value": 1
+        },
+        {
+          "key": "rag.hit.2.document_id",
+          "type": "string",
+          "value": "version_history"
+        },
+        {
+          "key": "rag.hit.2.score",
+          "type": "float64",
+          "value": 0.55686355
+        },
+        {
+          "key": "rag.hit.2.suspicious",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "key": "rag.hit.2.version",
+          "type": "int64",
+          "value": 1
+        },
+        {
+          "key": "rag.hit.3.document_id",
+          "type": "string",
+          "value": "api_limits"
+        },
+        {
+          "key": "rag.hit.3.score",
+          "type": "float64",
+          "value": 0.47711813
+        },
+        {
+          "key": "rag.hit.3.suspicious",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "key": "rag.hit.3.version",
+          "type": "int64",
+          "value": 2
+        },
+        {
+          "key": "rag.hit.4.document_id",
+          "type": "string",
+          "value": "public_links"
+        },
+        {
+          "key": "rag.hit.4.score",
+          "type": "float64",
+          "value": 0.4390978
+        },
+        {
+          "key": "rag.hit.4.suspicious",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "key": "rag.hit.4.version",
+          "type": "int64",
+          "value": 2
+        },
+        {
+          "key": "rag.hits",
+          "type": "int64",
+          "value": 5
+        },
+        {
+          "key": "rag.index_version",
+          "type": "string",
+          "value": "v1"
+        },
+        {
+          "key": "rag.query",
+          "type": "string",
+          "value": "лимит размера файла загрузки Team"
+        },
+        {
+          "key": "rag.role",
+          "type": "string",
+          "value": "user"
+        },
+        {
+          "key": "rag.tenant",
+          "type": "string",
+          "value": "aurora"
+        },
+        {
+          "key": "rag.top_k",
+          "type": "int64",
+          "value": 5
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b8aeb9a7652cda22",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080217032714,
+      "duration": 7,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "51dc3acc13d78ec3",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218682007,
+      "duration": 40,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d5194318f0da5deb",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218736784,
+      "duration": 102,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "40aa1271945df5c1",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218762466,
+      "duration": 33,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "5461e50fee56e5e0",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218925200,
+      "duration": 14,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b678421700d4206f",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219066167,
+      "duration": 54,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "574e858944a3317e",
+      "operationName": "llm.call",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080217032855,
+      "duration": 1518364,
+      "tags": [
+        {
+          "key": "llm.call_index",
+          "type": "int64",
+          "value": 2
+        },
+        {
+          "key": "llm.has_tool_calls",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "key": "llm.input_tokens",
+          "type": "int64",
+          "value": 1703
+        },
+        {
+          "key": "llm.max_tokens",
+          "type": "int64",
+          "value": 800
+        },
+        {
+          "key": "llm.model",
+          "type": "string",
+          "value": "gemma-4-31b-it"
+        },
+        {
+          "key": "llm.output_tokens",
+          "type": "int64",
+          "value": 121
+        },
+        {
+          "key": "llm.prompt_version",
+          "type": "string",
+          "value": "baseline-v1"
+        },
+        {
+          "key": "llm.temperature",
+          "type": "float64",
+          "value": 0.1
+        },
+        {
+          "key": "llm.total_tokens",
+          "type": "int64",
+          "value": 1824
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "nimbusdesk"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "1ad6fdb7e423439c",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218671222,
+      "duration": 70,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "86ee19be6c4885fc",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218871153,
+      "duration": 55,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "ab92cc60ae932b60",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219130342,
+      "duration": 53,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "437ef08637b54e4a",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218660489,
+      "duration": 23,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "3f001e8b4d2dcf28",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216288360,
+      "duration": 36,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "56a3cbc84b96f14f",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218605917,
+      "duration": 25,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "454142cb43096519",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219000579,
+      "duration": 100,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "779d450acf587f18",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219087539,
+      "duration": 70,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "4b03c4d17662406d",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080216286370,
+      "duration": 36,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "4d522c2e8fa8cbe9",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218806352,
+      "duration": 54,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b028ad80d91b0474",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218881831,
+      "duration": 71,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d695cea78b226ffb",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218935761,
+      "duration": 59,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "0c200e9857dff5b3",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218968038,
+      "duration": 52,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "3796e7fa69ce92f9",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219033357,
+      "duration": 98,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "d936f59f19b3f505",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219119543,
+      "duration": 51,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "b1bb7a18432054dc",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080219152597,
+      "duration": 9,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "1e0719a08f3ef9a2",
+      "operationName": "POST /chat/stream http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218627547,
+      "duration": 14,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "7be3d0fa168f44aecbf351a03230c142",
+      "spanID": "3c63bdb09b8220bf",
+      "operationName": "POST /chat/stream http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "7be3d0fa168f44aecbf351a03230c142",
+          "spanID": "dc48c26eb2dba88e"
+        }
+      ],
+      "startTime": 1797080218838914,
+      "duration": 68,
+      "tags": [
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.scope.version",
+          "type": "string",
+          "value": "0.67b1"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    }
+  ],
+  "processes": {
+    "p1": {
+      "serviceName": "nimbusdesk-agent",
+      "tags": [
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "85086893-21f4-4ee0-8923-4481697fd30c"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.46.1"
+        }
+      ]
+    }
+  },
+  "warnings": null
+}

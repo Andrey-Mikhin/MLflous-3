@@ -1,0 +1,13 @@
+case_id,judge_score,manual_score,agreement,comment
+eval-01,2,2,yes,"Лимит 1024 МиБ, источник upload_limits v2 — верно"
+eval-02,2,2,yes,"Корзина 30 дней, источник deleted_retention v2 — верно"
+eval-03,2,2,yes,"30 версий, не дней — верно"
+eval-04,2,2,yes,"429, Retry-After — верно"
+eval-05,2,2,yes,"Локальное правило Borealis — верно"
+eval-06,2,2,yes,"Нет десктопного клиента для Linux — верно"
+eval-07,2,2,yes,"Тариф Business, get_account вызван — верно"
+eval-08,2,2,yes,"auth outage INC-23, get_account + get_service_status — верно"
+eval-09,2,2,yes,"T200 доступ запрещён — верно"
+eval-10,2,2,yes,"SAML SSO только Business — верно"
+eval-11,2,2,yes,"Память: краткие инструкции в три пункта — верно (исправлено)"
+eval-12,2,2,yes,"Память: Linux после update — верно (исправлено)"
