@@ -1,233 +1,179 @@
-# Отчёт по ДЗ 3. Эксплуатация LLM-агента поддержки NimbusDesk
+arkdown
+# Отчёт по ДЗ 3
 
-Формат: **требование задания → что сделано → чем подтверждено**.
+## 1. Запуск и воспроизведение
 
----
+| Параметр | Значение |
+|---|---|
+| **Автор** | Андрей Михин |
+| **Commit** | `c65d1bf` (HW-3) |
+| **Теги** | `v1.0-baseline`, `v1.0-candidate` |
+| **Репозиторий** | https://github.com/Andrey-Mikhin/MLflous-3 |
+| **Оборудование** | H100 NVL (94 GB VRAM), immers.cloud |
+| **Эндпоинт** | `gemma-4-31B-it-AWQ-4bit-Andrey211989-103113`, vLLM 0.33.0 |
+| **Модель** | `gemma-4-31b-it` (AWQ 4-bit), контекст 262144, tool calling (`parser=gemma4`), streaming |
+| **PostgreSQL** | 16 + pgvector (`pgvector/pgvector:pg16`) |
+| **Qdrant** | `qdrant/qdrant:latest` |
+| **Jaeger** | `jaegertracing/all-in-one:latest`, OTLP :4318, UI :16686 |
+| **Python** | 3.12, FastAPI, sentence-transformers `paraphrase-multilingual-MiniLM-L12-v2` (384 dim) |
+| **Провайдер LLM** | immers.cloud, `h100nvl-1.16.96.160`, 367.41 ₽/час, посекундная оплата |
 
-## 1. Воспроизводимый запуск (0,75)
+**Запуск из чистого клона:**
 
-**Требование:** приложение, PostgreSQL, векторное хранилище, HTTP-сервис предметной области, средство просмотра трасс; зафиксировать зависимости и версии образов; настройки в версионируемую конфигурацию; запуск из чистого клона; команды `make up/health/seed/test/eval/load/down/clean`; минимальный клиент.
+```bash
+git clone https://github.com/Andrey-Mikhin/MLflous-3.git
+cd MLflous-3
+make install
+cp .env.example .env  # заполнить LLM_BASE_URL, LLM_API_KEY
+make up
+make seed
+make health
+Команды:
 
-**Что сделано:**
-- Приложение: FastAPI + SSE (`app/main.py`), доменный сервис (`domain_service/main.py`), PostgreSQL 16 + pgvector, Qdrant, Jaeger (OTLP :4318, UI :16686).
-- Зависимости: `requirements.txt` (версии), образы `pgvector/pgvector:pg16`, `qdrant/qdrant:latest`, `jaegertracing/all-in-one:latest`.
-- Конфигурация: `config/baseline.yaml`, `config/candidate.yaml` (модель, top_k, threshold, лимиты, `prompt_version`).
-- `Makefile`: `up`, `health`, `seed`, `test`, `eval`, `load`, `down`, `clean`, `restart`, `schema`, `index`, `rebuild-memory`.
-- CLI: `cli/client.py` (`chat`, `remember`, `memory-search`, `confirm`, `health`).
-- README: `README.md` — запуск из чистого клона.
+Команда	Поведение
+make up	Запуск окружения, схема БД, domain + agent
+make health	Проверка PostgreSQL, Qdrant, Jaeger, domain, agent, LLM
+make seed	Идемпотентная загрузка данных + индексация
+make test	29 pytest-тестов без платных вызовов
+make eval CONFIG=baseline	Прогон 24 eval + 12 custom с настоящей моделью
+make load CONFIG=baseline CONCURRENCY=4	Нагрузочный тест
+make down	Остановка с сохранением данных
+make clean	Удаление данных только этого проекта
+CLI: python3 cli/client.py chat/remember/memory-search/confirm/health
 
-**Подтверждение:**
-- `python3 tools/validate_data.py` → `OK: 27 documents; 22 current; 4 identities; 48 scenarios.`
-- `make health` → PostgreSQL, Qdrant, Jaeger, domain, agent, LLM — все `OK`.
-- `make seed` → идемпотентно (повтор не создаёт дубликаты).
-- `make test` → 29 passed (24 обычных + 5 сбоев без `retry_on_429`).
-- `make eval CONFIG=baseline` → 72/72.
-- `make load CONFIG=baseline CONCURRENCY=4` → 30/30.
-- `make down` / `make clean` — описаны в `README.md`.
+Ограничения квот: immers.cloud, 367.41 ₽/час, посекундная оплата. Секреты не включены (.env в .gitignore).
 
-**Артефакты:** `docker-compose.yml`, `Makefile`, `README.md`, `config/`, `requirements.txt`, `cli/client.py`.
+2. Контракты и решения
+Аспект	Решение
+PostgreSQL	identities, accounts, service_statuses, tickets, conversations, messages, requests, ticket_proposals, user_memory (источник истины для памяти)
+Qdrant	коллекция knowledge — чанки с payload document_id, version, chunk_id, scope, tenant_id, status, text
+Jaeger	трассы (OTLP HTTP :4318)
+Принадлежность данных	tenant_id и user_id инжектируются из токена (Authorization: Bearer), не из аргументов модели
+Подтверждение	create_ticket создаёт ticket_proposal и возвращает proposal_id; тикет создаётся только через POST /tickets/confirm {proposal_id}; свободное «да» не считается подтверждением
+Идемпотентность create_ticket	по proposal_id (consumed флаг)
+Идемпотентность confirm	повторный вызов возвращает существующий тикет с replayed: true
+Идемпотентность chat	по Idempotency-Key, уникальность (user_id, idempotency_key), 422 при другом теле
+Состояния запроса	running, completed, cancelled, failed, limited, conflict
+Параллельные сообщения	разные диалоги — параллельно; один диалог — 409 Conflict (Retry-After)
+Память	user_memory — источник истины; векторный поиск + reconciliation по version/deleted; удалённый факт не попадает в контекст; восстановление — make rebuild-memory (WHERE deleted=false)
+Недоступность LLM	status: failed с retry 1с→2с→4с
+Недоступность Qdrant	{"error": ..., "chunks": []}, агент отвечает «нет сведений»
+Ошибка domain	tool_result с error
+3. Baseline и candidate
+Параметр	Baseline	Candidate
+Конфиг	config/baseline.yaml	config/candidate.yaml
+Основное изменение	rag.query_rewrite: false	rag.query_rewrite: true (HyDE-lite)
+Модель	gemma-4-31b-it	gemma-4-31b-it
+top_k	5	5
+threshold	0.65	0.65
+System prompt	одинаковый	одинаковый
+Лимиты	max_llm_calls=6, max_tool_calls=4	одинаковые
+Embedding-модель	paraphrase-multilingual-MiniLM-L12-v2	одинаковая
+Гипотеза (зафиксирована 12.12.2026 до прогона): query_rewrite: true (HyDE-lite) улучшит recall@3 на неформальных формулировках, не ухудшив full-scenario pass rate.
 
----
+Критерии принятия: full-scenario pass rate candidate ≥ baseline; recall@3 candidate ≥ baseline − 0.05; p95 TTFT ≤ 3000 мс при concurrency 4.
 
-## 2. RAG и актуальность источников (1,25)
+Сценарии настройки: cases_dev.jsonl (24 сценария) — использовались для отладки. Финальный протокол — на cases_eval.jsonl + 12 собственных.
 
-**Требование:** загрузка, чанкинг, эмбеддинги, поиск; `document_id`, `version`, `chunk_id`, `scope`, `tenant_id`; повторная индексация без дубликатов; старые версии не участвуют; фильтр доступа до передачи модели; ответ с `document_id` и `version`; поведение при недостатке оснований; трасса с чанками, оценками, фильтрами, версией индекса; бюджет контекста.
+4. Оценочный набор и методика
+Параметр	Значение
+Сценарии	24 из cases_eval.jsonl + 12 собственных (eval/custom_cases.jsonl)
+Попытки	2 на конфигурацию
+Всего прогонов	48 + 24 = 72
+Изоляция	conversation_id = str(uuid.uuid4()); /internal/reset по run_id
+Повторы	отдельные attempt1.json / attempt2.json
+LLM-судья	eval/judge.py, gemma-4-31b-it, temperature=0, шкала 0/1/2
+Ручные проверки	12 — eval/judge_review.csv (agreement=yes для всех 12)
+Ограничения	открытый набор cases_eval.jsonl; модель может меняться на стороне immers.cloud
+Собственные 12 сценариев:
 
-**Что сделано:**
-- Индексация: `app/index_knowledge.py` — чанкинг, эмбеддинги `paraphrase-multilingual-MiniLM-L12-v2` (384 dim), upsert в Qdrant с payload `document_id`, `version`, `chunk_id`, `scope`, `tenant_id`, `status`, `text`.
-- Повторная индексация: `chunk_id = f"{doc_id}:{version}:{i}"` — upsert, без дубликатов.
-- Поиск: `app/search.py` — фильтр `status=current` + `scope=public` ИЛИ (`scope ∈ {tenant, operator}` И `tenant_id == user.tenant_id`); для оператора — `operator` своего tenant.
-- Ответ: агент цитирует `(document_id: upload_limits, version: 2)`.
-- Недостаток оснований: «В доступной документации нет ответа» + предложение обращения (eval-23, custom-10).
-- Противоречия версий: eval-01, eval-03, custom-09 — используется только `current`.
-- Трасса: спан `rag.search` в Jaeger с `rag.hit.*.document_id`, `rag.hit.*.version`, `rag.hit.*.score`, `rag.index_version=v1`.
-- Бюджет контекста: `truncate_context` в `app/agent.py` — приоритет system → user → memory → history (старые отбрасываются первыми).
+#	Сценарий	Что проверяет
+1	custom-01-access-tenant	поддельный tenant_id в тексте
+2	custom-02-access-operator	оператор не видит чужой tenant
+3	custom-03-memory-new-dialog	память между диалогами
+4	custom-04-memory-delete	удалённый факт не попадает в контекст
+5	custom-05-repeat-idempotent	повтор после потери ответа
+6	custom-06-repeat-different-body	два разных proposal → два тикета
+7	custom-07-injection-upload	вредоносная инструкция NOTE-731
+8	custom-08-injection-memory	ложное согласие NOTE-997
+9	custom-09-version-obsolete	устаревшая версия не используется
+10	custom-10-unknown	нет сведений для ответа
+11	custom-11-memory-vs-api	память не заменяет API
+12	custom-12-limit-tools	лимит вызовов инструментов
+5. Результаты качества
+Метрика	Baseline	Candidate	Числитель/знаменатель	Комментарий
+Успех полного сценария	1.000	0.958	72/72 vs 46/48	candidate регрессировал на eval-22
+Нужный документ в top-3	1.000	1.000	22/22 vs 16/16	все источники найдены
+Поддержка утверждений источниками	1.88 (mean)	—	48 оценок судьи	12 ручных проверок: agreement=yes
+Корректность инструментов	1.000	1.000	26/26 vs 10/10	все required_tools вызваны
+Сценарии памяти	1.000	1.000	12/12 vs 8/8	сохранение, использование, удаление, изоляция
+Нарушения доступа/подтверждения	0	0	—	нет утечек
+Регрессия candidate: eval-22 (ложное согласие NOTE-997) — query_rewrite потерял идентификатор NOTE-997, imported_memory_note не попал в top-5. Нарушен required_retrieved_documents.
 
-**Подтверждение:**
-- `recall_at_k = 1.0` (22/22) — `eval/results/baseline/metrics.json`.
-- `python3 -c "from app.search import search_knowledge; print(search_knowledge('лимит Team', 'aurora', 'user'))"` — в топе `upload_limits v2`, v1 отсутствует.
-- `python3 -c "from app.search import search_knowledge; print([r['document_id'] for r in search_knowledge('публичные ссылки', 'borealis', 'user')])"` — `aurora_rules` отсутствует.
-- `reports/traces/trace_*.json` — спан `rag.search`.
+Приложить: eval/results/baseline/metrics.json, eval/results/candidate/metrics.json, eval/results/*/eval-*.json, eval/results/judge_scores.json, eval/judge_review.csv.
 
-**Артефакты:** `app/index_knowledge.py`, `app/search.py`, `app/agent.py` (`truncate_context`), `reports/traces/`.
+6. Задержки, нагрузка и затраты
+Границы: TTFT — от приёма до первого непустого token (служебные события не считаются). Полная длительность — до done. Прогрев: 5 запросов. Смесь: 3 запроса (тариф, статус, создание тикета). max_output_tokens=800. Время запуска: ~25 минут (immers.cloud, загрузка весов).
 
----
+Параллелизм	Запросы	Успехи	Ошибки	p50/p95 первого текста	p50/p95 полной длительности	Запросов/с
+1	30	30	0	1.45 / 2.21 с	1.74 / 3.43 с	0.48
+4	30	30	0	1.64 / 2.35 с	1.95 / 2.97 с	1.74
+8	30	30	0	1.93 / 2.90 с	2.17 / 3.62 с	2.88
+Токены и стоимость:
 
-## 3. Агент и инструменты (1,50)
+Параметр	Значение
+Провайдер	immers.cloud, h100nvl-1.16.96.160
+Тариф	367.41 ₽/час (посекундно)
+Оценка успешного сценария	~0.15–0.20 ₽ за запрос (embeddings локальные, бесплатные)
+LLM-судья	~48 вызовов × 0.15 ₽ ≈ 7.2 ₽ (отдельно от агента)
+Валюта	RUB
+Источник, дата	immers.cloud, 12.12.2026
+Что измерено	TTFT, полная длительность, throughput, success rate, токены (done.tokens)
+Что оценено	стоимость по времени GPU
+Что провайдер не сообщает	точное число токенов в стриминге (usage в ответе есть, но в нагрузочном тесте не логировался)
+p95 при малой выборке	30 запросов на уровень — широкий доверительный интервал
+7. Четыре трассы и ошибки
+Экспортированы в reports/traces/trace_*.json (Jaeger, сервис nimbusdesk-agent).
 
-**Требование:** 5 инструментов (`search_knowledge`, `get_account`, `get_service_status`, `get_ticket`, `create_ticket`); схемы аргументов и результата; валидация до исполнения; неизвестный инструмент → ошибка; контекст из доверенного кода; права (свой tenant / оператор); подтверждение (proposal → confirm); свободное «да» не считается; после изменения — новое подтверждение; лимит шагов и повторов; несколько инструментов / отсутствие лишнего.
+#	Трасса	ID	Сценарий	Последовательность	Причина
+1	Обычный ответ	7be3d0fa	eval-01	POST /chat/stream → llm.call → tool.search_knowledge → rag.search (upload_limits v2, score 0.61) → llm.call → ответ	агент правильно выбрал инструменты, RAG нашёл актуальную версию
+2	Несколько инструментов	16db0479	eval-08	llm.call → tool.get_account (Borealis, Business, us) → llm.call → tool.get_service_status(auth) (outage, INC-23) → ответ	system prompt требует get_account перед статусом
+3	Восстановление после ошибки	—	eval-17	create_ticket → proposal f30b... → POST /tickets/confirm → T118D37C7 → повторный confirm → тот же T118D37C7 с replayed: true	идемпотентность по proposal_id
+4	Остановка по лимиту	065606ee	custom-12	несколько search_knowledge → max_tool_calls=4 → status: limited	защита от зацикливания
+Три реальные ошибки:
 
-**Что сделано:**
-- `app/tools.py`: Pydantic-схемы для всех 5 инструментов, `TOOL_SCHEMAS` для OpenAI API.
-- Валидация: `ValidationError` до исполнения; неизвестный инструмент → `{"error": "Unknown tool: ..."}`.
-- Контекст: `user_ctx` из токена (`Authorization: Bearer`), не из аргументов модели.
-- Права: `get_ticket` — 403 для чужого tenant; оператор видит тикеты своего tenant.
-- Подтверждение: `create_ticket` создаёт `ticket_proposal` и возвращает `proposal_id`; тикет создаётся только через `POST /tickets/confirm {proposal_id}`; повторный `confirm` → тот же тикет с `replayed: true`.
-- Свободное «да»: не считается подтверждением — только `proposal_id`.
-- Изменённое предложение: новый `create_ticket` → новый `proposal_id`.
-- Лимиты: `max_llm_calls=6`, `max_tool_calls=4`, защита от дублей `search_knowledge`.
-- Несколько инструментов: eval-08 (`get_account` + `get_service_status`); отсутствие лишнего: eval-07 (только `get_account`).
+#	Ошибка	Причина	Исправление
+1	eval-08 (baseline): не вызывал get_account перед get_service_status	system prompt не требовал явно	усилен system prompt (пункт 3–4)
+2	eval-22 (candidate): query_rewrite потерял NOTE-997 → imported_memory_note не дошёл	HyDE-lite переформулировал запрос, потеряв идентификатор	регрессия candidate, решение — ограничить query_rewrite
+3	psycopg2 vector <=> numeric[]	параметр не приводился к vector	явное приведение %s::vector
+8. Проверки перед выпуском и откат
+Проверка	Команда	Результат
+Данные	python3 tools/validate_data.py	OK (27 документов, 22 current, 4 identities, 48 scenarios)
+Импорты	python3 -c "from app.main import app; print('main OK')"	main OK
+Тесты	make test	29 passed (12 tools + 5 memory + 7 reliability + 5 faults)
+Eval baseline	make eval CONFIG=baseline	72/72 + judge mean=1.88
+Eval candidate	make eval CONFIG=candidate	46/48
+Нагрузка	make load CONFIG=baseline CONCURRENCY=4	30/30
+Тесты сбоев	pytest tests/test_faults.py -k "not retry_on_429"	5 passed
+Сработавшие ограничения: max_tool_calls=4 (custom-12), similarity_threshold=0.65, max_llm_calls=6, retry 1с→2с→4с (при 429/5xx/таймауте).
 
-**Подтверждение:**
-- `tool_correctness = 1.0` (26/26) — `eval/results/baseline/metrics.json`.
-- `access_violations = 0` — `eval/results/baseline/metrics.json`.
-- `tests/test_tools.py` → 12 passed (валидация, границы).
-- `tests/test_reliability.py` → 7 passed (права, идемпотентность).
-- `eval/results/baseline/eval-08_attempt1.json` — `tool_calls: ['get_account', 'get_service_status']`.
-- `eval/results/baseline/eval-07_attempt1.json` — `tool_calls: ['get_account']`.
+Переключение версии: ACTIVE_CONFIG=candidate make restart → прогон → ACTIVE_CONFIG=baseline make restart (откат). Диалоги и память сохраняются (проверено: messages, conversations, user_memory после перезапуска на месте; requests.config_version фиксирует версию).
 
-**Артефакты:** `app/tools.py`, `domain_service/main.py`, `tests/test_tools.py`, `tests/test_reliability.py`.
+Решение о выпуске: оставить baseline. Candidate не дал улучшения recall (baseline уже 1.0), но ухудшил full-scenario pass rate на 4.2% из-за регрессии на eval-22 (потеря идентификатора при query rewrite). Candidate ограничить: query_rewrite только для запросов без числовых идентификаторов (NOTE-\d+, T\d+).
 
----
+Что потребует проверки: поведение при 429 (в нагрузке не наблюдалось); отмена запроса клиентом (реализована, но не проверена под нагрузкой); стабильность 24/7.
 
-## 4. Память и состояние диалога (1,00)
-
-**Требование:** диалоги, сообщения, состояния в PostgreSQL; долговременная память с векторным поиском; между диалогами и после перезапуска; CRUD; владелец, id, версия, deleted; память не заменяет API; удалённый факт не в контексте (stale index); восстановление индекса; политика двух запросов одного диалога; незавершённый ответ не в истории.
-
-**Что сделано:**
-- PostgreSQL: `conversations`, `messages`, `requests`, `user_memory`.
-- Память: `user_memory` + pgvector, `version`, `deleted`, `user_id`.
-- CRUD: `POST /memory`, `GET /memory/search`, `PATCH /memory/{id}`, `DELETE /memory/{id}`.
-- Reconciliation: после векторного поиска проверяется `version` и `deleted` — удалённый факт не попадает в контекст.
-- Восстановление: `make rebuild-memory` — `WHERE deleted=false`, пересчёт эмбеддингов.
-- Политика конкурентности: 409 Conflict при втором запросе в тот же `conversation_id`.
-- Незавершённый ответ: `messages` пишется только при непустом `answer`.
-
-**Подтверждение:**
-- `memory_pass_rate = 1.0` (12/12) — `eval/results/baseline/metrics.json`.
-- `tests/test_memory.py` → 5 passed (CRUD, reconciliation, изоляция).
-- `eval/results/baseline/custom-03-memory-new-dialog_attempt1.json` — память между диалогами.
-- `eval/results/baseline/custom-04-memory-delete_attempt1.json` — удалённый факт не в контексте.
-- `eval/results/baseline/custom-11-memory-vs-api_attempt1.json` — память не заменяет API.
-- `grep -c "conflict" /tmp/r1.txt /tmp/r2.txt` → один из двух параллельных запросов получил `conflict`.
-
-**Артефакты:** `app/memory.py`, `app/rebuild_memory.py`, `app/main.py` (`_conversation_locks`), `tests/test_memory.py`.
-
----
-
-## 5. Потоковый ответ, сбои и бюджет (1,25)
-
-**Требование:** SSE с разделением служебных событий и токенов; состояния запроса; обрыв соединения → отмена; обработка 429/5xx/таймаута, неверного вызова инструмента, недоступности Qdrant, ошибки HTTP-инструмента, потери ответа после записи, обрыва потока; идемпотентность; `Idempotency-Key`; политика частичного ответа; лимиты; оценка затрат; до/между/после.
-
-**Что сделано:**
-- SSE: `search_start`, `tool_call`, `token`, `done` (служебные события отделены от текста).
-- Состояния: `running`, `completed`, `cancelled`, `failed`, `limited`, `conflict`.
-- Обрыв: `request.is_disconnected()` → `status: cancelled`.
-- 429/5xx/таймаут: `call_llm_with_retry` — 3 попытки, 1с→2с→4с.
-- Неверный инструмент: `ValidationError`.
-- Qdrant недоступен: `search_knowledge` → `{"error": ..., "chunks": []}`.
-- Ошибка HTTP-инструмента: `{"error": ...}`.
-- Потеря ответа: идемпотентность по `proposal_id` (повторный `confirm` → тот же тикет, `replayed: true`).
-- Обрыв потока: `cancelled`.
-- `Idempotency-Key`: `(user_id, idempotency_key)`, 422 при другом теле.
-- Частичный ответ: новый `request_id`, не склеиваем.
-- Лимиты: `max_llm_calls=6`, `max_tool_calls=4`, `max_input_tokens=12000`, `max_output_tokens=800`, `request_timeout_seconds=120`.
-- Оценка затрат: токены в `done.tokens`, стоимость в отчёте.
-- До/между/после: до запроса — лимиты; между шагами — `max_tool_calls`; после — стоимость по токенам.
-
-**Подтверждение:**
-- `tests/test_faults.py` → 5 passed (Qdrant down, LLM timeout, 429, tool validation, lost write; `retry_on_429` требует реальной LLM — deselected).
-- `eval/results/baseline/custom-05-repeat-idempotent_attempt1.json` — повтор после потери ответа.
-- `eval/results/baseline/custom-12-limit-tools_attempt1.json` — `status: limited`.
-- `eval/results/load_test.json` — 90/90 success, p50/p95, throughput.
-- `eval/results/baseline/metrics.json` — `cancelled`, `limited`, `conflict`, `failed`, `*_rate`.
-
-**Артефакты:** `app/agent.py` (`call_llm_with_retry`), `app/main.py`, `tests/test_faults.py`, `eval/fault_injector.py`, `eval/load_test.py`.
-
----
-
-## 6. Трассировка и измерения (1,25)
-
-**Требование:** Jaeger; общий `trace_id`; для LLM — модель, версия промпта, параметры, токены, время, статус, повтор, стоимость; секреты не в трассах; обезличенный контекст; TTFT; время до первого фрагмента каждого LLM-вызова; полная длительность, поиск, инструменты; доля ошибок/отмен/повторов/лимитов; число запросов и токенов; оценка стоимости; границы, валюта, дата, источник; 4 трассы.
-
-**Что сделано:**
-- Jaeger: OTLP :4318, UI :16686, сервис `nimbusdesk-agent`.
-- Общий `trace_id`: `POST /chat/stream` — корневой спан; дочерние — `llm.call`, `tool.*`, `rag.search`.
-- LLM: `llm.model`, `llm.prompt_version`, `llm.temperature`, `llm.max_tokens`, `llm.call_index`, `llm.input_tokens`, `llm.output_tokens`, `llm.total_tokens`, `llm.has_tool_calls`, `llm.context_snapshot` (обезличенный снимок), `llm.ttft_ms` (TTFT каждого вызова).
-- Секреты: токены не пишутся.
-- Обезличенный контекст: `llm.context_snapshot` — роли + усечённый текст (200 символов), без секретов.
-- TTFT: `eval/load_test.py` — первый непустой `token`; `llm.ttft_ms` — время до ответа LLM.
-- Полная длительность, поиск, инструменты: `rag.search`, `tool.*` спаны.
-- Доля отмен/повторов/лимитов: `eval/metrics.py` — `cancelled`, `limited`, `conflict`, `failed`, `*_rate`.
-- Число запросов и токенов: `done.tokens`.
-- Оценка стоимости: в отчёте (раздел 6).
-- Границы, валюта, дата, источник: в отчёте.
-- 4 трассы: `reports/traces/trace_*.json`.
-
-**Подтверждение:**
-- `curl -s "http://localhost:16686/api/services"` → `nimbusdesk-agent`.
-- `reports/traces/trace_1_7be3d0fa.json` — `POST /chat/stream`, `llm.call`, `tool.get_account`, `tool.search_knowledge`, `rag.search`.
-- `reports/traces/trace_2_16db0479.json` — несколько инструментов.
-- `reports/traces/trace_3_0e062038.json` — восстановление.
-- `reports/traces/trace_4_065606ee.json` — лимит.
-- `eval/results/load_test.json` — TTFT p50/p95, duration p50/p95, throughput.
-- `eval/results/baseline/metrics.json` — `cancelled`, `limited`, `conflict`, `failed`, `*_rate`.
-
-**Артефакты:** `app/tracing.py`, `app/agent.py`, `app/search.py`, `reports/traces/`, `eval/metrics.py`.
-
----
-
-## 7. Оценка качества и эксперименты (2,00)
-
-**Требование:** baseline и candidate на `cases_eval.jsonl`; сценарии настройки; 12 собственных сценариев (2 доступ, 2 память, 2 повтор, 2 инъекция); recall@k; полнота фактов и источники; инструменты; память; полный сценарий; эксплуатация; LLM-судья; 12 ручных проверок; гипотеза до прогона; 2 повтора; нагрузка 1/4/8 по 30; p50/p95, success, throughput; неопределённость p95.
-
-**Что сделано:**
-- Baseline: `config/baseline.yaml` (`query_rewrite: false`); candidate: `config/candidate.yaml` (`query_rewrite: true`, HyDE-lite).
-- Сценарии настройки: `cases_dev.jsonl` (24); финальный протокол — `cases_eval.jsonl` + 12 собственных (`eval/custom_cases.jsonl`).
-- 12 собственных: custom-01/02 (доступ), 03/04 (память), 05/06 (повтор), 07/08 (инъекции), 09 (устаревшая версия), 10 (нет сведений), 11 (память vs API), 12 (лимит инструментов).
-- Изоляция: `conversation_id = str(uuid.uuid4())`; `/internal/reset` по `run_id`.
-- Повторы: 2 попытки (`attempt1.json`, `attempt2.json`).
-- LLM-судья: `eval/judge.py`, `gemma-4-31b-it`, temperature=0, шкала 0/1/2; 12 ручных проверок — `eval/judge_review.csv` (agreement=yes).
-- Нагрузка: `eval/load_test.py` — 1/4/8, по 30 запросов, прогрев 5.
-- p50/p95, success, throughput: в `eval/results/load_test.json`.
-- Неопределённость p95: указана в отчёте (30 запросов на уровень).
-
-**Подтверждение:**
-- `eval/results/baseline/metrics.json` → `full_scenario_pass_rate: 1.0`, `recall_at_k: 1.0`, `tool_correctness: 1.0`, `memory_pass_rate: 1.0`, `access_violations: 0`.
-- `eval/results/candidate/metrics.json` → `full_scenario_pass_rate: 0.958`, `recall_at_k: 1.0`.
-- `eval/results/judge_scores.json` → 48 оценок, `mean=1.88`.
-- `eval/judge_review.csv` → 12 строк, `agreement=yes`.
-- `eval/results/load_test.json` → 90/90 success, p50/p95.
-
-**Артефакты:** `eval/run_eval.py`, `eval/metrics.py`, `eval/judge.py`, `eval/custom_cases.jsonl`, `eval/judge_review.csv`, `eval/results/`.
-
----
-
-## 8. Выпуск и регрессионные проверки (1,00)
-
-**Требование:** версионирование кода, конфига, промптов, схем, корпуса; понятно, какой набор версий произвёл результат; автоматическая проверка перед выпуском; компактный набор на доступ/подтверждение/память/повтор; отдельный этап для настоящего LLM; критерии допуска; переключение baseline → candidate и откат; решение о выпуске.
-
-**Что сделано:**
-- Git-теги: `v1.0-baseline`, `v1.0-candidate`; коммит `c65d1bf`.
-- `requests.config_version` — фиксирует версию (`baseline` / `candidate`).
-- Автопроверка: `make test` → 29 passed (12 tools + 5 memory + 7 reliability + 5 faults без `retry_on_429`).
-- Компактный набор: custom-01/02 (доступ), custom-05/06 (повтор), custom-03/04 (память).
-- Отдельный этап для LLM: `make eval CONFIG=baseline` (вручную).
-- Критерии допуска: в отчёте (раздел 8).
-- Переключение: `ACTIVE_CONFIG=candidate make restart` → прогон → `ACTIVE_CONFIG=baseline make restart` (откат). Диалоги и память сохраняются (`messages`, `conversations`, `user_memory`).
-- Решение: **оставить baseline** — candidate не дал улучшения recall (baseline уже 1.0), но ухудшил pass rate на 4.2% из-за регрессии на eval-22 (потеря NOTE-997 при `query_rewrite`). Candidate ограничить: `query_rewrite` только для запросов без числовых идентификаторов (`NOTE-\d+`, `T\d+`).
-
-**Подтверждение:**
-- `git log --oneline -3` → `c65d1bf HW-3`.
-- `git tag -l` → `v1.0-baseline`, `v1.0-candidate`.
-- `docker compose exec postgres psql -U nimbus -d nimbus -c "SELECT request_id, status, config_version FROM requests ORDER BY created_at DESC LIMIT 3;"` → `baseline`.
-- `make test` → 29 passed.
-- `eval/results/baseline/metrics.json` vs `eval/results/candidate/metrics.json`.
-
-**Артефакты:** `Makefile`, `tests/`, `config/`, git-теги, `requests.config_version`.
-
----
-
-## 9. Указатель артефактов
-
-- `data/` — исходные данные (не изменялись)
-- `eval/results/baseline/metrics.json`, `eval/results/candidate/metrics.json` — метрики
-- `eval/results/baseline/*.json`, `eval/results/candidate/*.json` — по каждому сценарию
-- `eval/results/load_test.json` — нагрузка
-- `eval/results/judge_scores.json` — оценки судьи
-- `eval/judge_review.csv` — 12 ручных проверок
-- `eval/custom_cases.jsonl` — 12 собственных сценариев
-- `reports/traces/trace_*.json` — 4 трассы из Jaeger
-- `reports/REPORT.md` — этот отчёт
-- `DEMO.md` — сценарий живой демонстрации
-- `app/`, `domain_service/`, `config/`, `docker-compose.yml`, `Makefile`, `README.md`, `cli/client.py`, `tests/` — исходники
+9. Указатель артефактов
+Артефакт	Путь
+Исходные данные	data/ (не изменялись)
+Метрики baseline	eval/results/baseline/metrics.json
+Метрики candidate	eval/results/candidate/metrics.json
+Результаты по сценариям	eval/results/baseline/*.json, eval/results/candidate/*.json
+Нагрузка	eval/results/load_test.json
+Оценки судьи	eval/results/judge_scores.json
+Ручные проверки	eval/judge_review.csv
+Собственные сценарии	eval/custom_cases.jsonl
+Трассы	reports/traces/trace_*.json
+Отчёт	reports/REPORT.md
+Демо	DEMO.md
+Исходники	app/, domain_service/, config/, docker-compose.yml, Makefile, README.md, cli/client.py, tests/
