@@ -9,8 +9,8 @@
 **Модель:** `gemma-4-31b-it` (AWQ 4-bit), контекст 262144, tool calling (`parser=gemma4`), streaming
 **Версии компонентов:** PostgreSQL 16 + pgvector (`pgvector/pgvector:pg16`), Qdrant (`qdrant/qdrant:latest`), Jaeger (`jaegertracing/all-in-one:latest`, OTLP :4318, UI :16686), Python 3.12, FastAPI, sentence-transformers `paraphrase-multilingual-MiniLM-L12-v2` (384 dim)
 
-**Запуск из чистого клона:**
-```bash
+**Запуск:**
+
 git clone https://github.com/Andrey-Mikhin/MLflous-3.git
 cd MLflous-3
 make install
