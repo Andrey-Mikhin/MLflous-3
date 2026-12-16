@@ -32,6 +32,13 @@ def compute_metrics(results_dir: Path) -> dict:
     memory_cases = 0
     memory_passed = 0
 
+    # --- отмены / лимиты / конфликты ---
+    cancelled = 0
+    limited = 0
+    conflict = 0
+    failed = 0
+    total_status = 0
+
     for case_id, attempts in sorted(cases.items()):
         case_passed = sum(1 for a in attempts if a["passed"])
         per_case[case_id] = {
@@ -43,6 +50,19 @@ def compute_metrics(results_dir: Path) -> dict:
         passed_attempts += case_passed
 
         for a in attempts:
+            # статусы
+            for step in a.get("steps", []):
+                if step.get("op") == "message":
+                    ds = step.get("result", {}).get("done_status")
+                    total_status += 1
+                    if ds == "cancelled":
+                        cancelled += 1
+                    elif ds == "limited":
+                        limited += 1
+                    elif ds == "conflict":
+                        conflict += 1
+                    elif ds == "failed":
+                        failed += 1
             # recall: если expected_sources непусто — проверяем попадание
             if a["expected_sources"]:
                 recall_total += 1
@@ -77,6 +97,15 @@ def compute_metrics(results_dir: Path) -> dict:
         "memory_hits": memory_passed,
         "memory_total": memory_cases,
         "access_violations": access_violations,
+        "cancelled": cancelled,
+        "limited": limited,
+        "conflict": conflict,
+        "failed": failed,
+        "total_status": total_status,
+        "cancelled_rate": cancelled / total_status if total_status else 0,
+        "limited_rate": limited / total_status if total_status else 0,
+        "conflict_rate": conflict / total_status if total_status else 0,
+        "failed_rate": failed / total_status if total_status else 0,
         "cases": per_case,
     }
 
