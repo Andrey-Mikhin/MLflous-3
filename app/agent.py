@@ -20,7 +20,6 @@ def load_system_prompt() -> str:
 def clean_text(text: str) -> str:
     return REASONING_RE.sub("", text).strip()
 
-
 def _estimate_tokens(text: str) -> int:
     """Грубая оценка: 1 токен ≈ 4 символа для русского/английского."""
     return max(1, len(text) // 4)
@@ -31,10 +30,8 @@ def truncate_context(system_prompt: str, history: list[dict], user_message: str,
     Приоритет: system → user → memory → history (старые отбрасываются первыми).
     Возвращает (system_prompt, history, user_message) — усечённые.
     """
-    # system prompt + user message — обязательны
     base = _estimate_tokens(system_prompt) + _estimate_tokens(user_message)
     if base >= max_tokens:
-        # даже base не влезает — обрезаем system prompt
         allowed = max_tokens - _estimate_tokens(user_message) - 100
         if allowed < 500:
             allowed = 500
@@ -43,7 +40,6 @@ def truncate_context(system_prompt: str, history: list[dict], user_message: str,
 
     budget = max_tokens - base
 
-    # память — следующая по приоритету
     memory_text = ""
     if memory_facts:
         memory_text = "\n".join(f"- {m['content']}" for m in memory_facts)
@@ -51,12 +47,10 @@ def truncate_context(system_prompt: str, history: list[dict], user_message: str,
         if mem_tokens <= budget:
             budget -= mem_tokens
         else:
-            # обрезаем память
             allowed = max(0, budget - 50)
             memory_text = memory_text[:allowed * 4]
             budget = 0
 
-    # история — отбрасываем старые сообщения
     kept = []
     for msg in reversed(history):
         msg_tokens = _estimate_tokens(msg["content"])
@@ -67,6 +61,7 @@ def truncate_context(system_prompt: str, history: list[dict], user_message: str,
             break
 
     return system_prompt, kept, user_message
+
 
 async def call_llm_with_retry(messages, tools, cfg, max_attempts: int = 3):
     """Вызов LLM с retry при 429/5xx/таймауте. Экспоненциальная задержка 1с→2с→4с."""
@@ -155,7 +150,18 @@ async def run_agent(
                 span.set_attribute("llm.temperature", cfg["model"]["temperature"])
                 span.set_attribute("llm.max_tokens", cfg["model"]["max_output_tokens"])
                 span.set_attribute("llm.call_index", llm_calls)
+                # обезличенный снимок контекста (без секретов, только роли и усечённый текст)
+                snapshot = [
+                    {"role": m.get("role", "?"), "content": (m.get("content") or "")[:200]}
+                    for m in messages
+                ]
+                span.set_attribute(
+                    "llm.context_snapshot",
+                    json.dumps(snapshot, ensure_ascii=False)[:1000],
+                )
+                _llm_t0 = time.time()
                 resp = await call_llm_with_retry(messages, TOOL_SCHEMAS, cfg)
+                span.set_attribute("llm.ttft_ms", int((time.time() - _llm_t0) * 1000))
                 if resp.usage:
                     span.set_attribute("llm.input_tokens", resp.usage.prompt_tokens)
                     span.set_attribute("llm.output_tokens", resp.usage.completion_tokens)
