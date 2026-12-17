@@ -1,4 +1,3 @@
-import json
 from pgvector.psycopg2 import register_vector
 from app.db import get_conn
 from app.rag import embed
@@ -53,7 +52,6 @@ def delete_memory(memory_id: str, user_id: str) -> bool:
     return ok
 
 def search_memory(user_id: str, query: str, top_k: int = 3) -> list[dict]:
-    """Векторный поиск + reconciliation по version/deleted."""
     emb = embed([query])[0]
     conn = _conn()
     cur = conn.cursor()
