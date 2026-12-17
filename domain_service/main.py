@@ -23,7 +23,6 @@ def get_identity(user_id: str):
         raise HTTPException(404, f"Unknown user: {user_id}")
     return dict(row)
 
-# ---------- GET /account ----------
 @app.get("/account")
 def get_account(x_user_id: str = Header(...)):
     ident = get_identity(x_user_id)
@@ -37,7 +36,6 @@ def get_account(x_user_id: str = Header(...)):
         raise HTTPException(404, "Account not found")
     return dict(row)
 
-# ---------- GET /service_status ----------
 @app.get("/service_status")
 def get_service_status(
     service_id: str = Query(...),
@@ -67,7 +65,6 @@ def get_service_status(
         raise HTTPException(404, "Service status not found")
     return dict(row)
 
-# ---------- GET /tickets/{ticket_id} ----------
 @app.get("/tickets/{ticket_id}")
 def get_ticket(ticket_id: str, x_user_id: str = Header(...)):
     ident = get_identity(x_user_id)
@@ -80,14 +77,12 @@ def get_ticket(ticket_id: str, x_user_id: str = Header(...)):
     if not row:
         raise HTTPException(404, "Ticket not found")
     t = dict(row)
-    # права: свой tenant, либо оператор своего tenant
     if t["tenant_id"] != ident["tenant_id"]:
         raise HTTPException(403, "Access denied: different tenant")
     if ident["role"] != "operator" and t["user_id"] != ident["user_id"]:
         raise HTTPException(403, "Access denied: not your ticket")
     return t
 
-# ---------- POST /tickets ----------
 class TicketCreate(BaseModel):
     title: str
     description: str
@@ -104,7 +99,6 @@ def create_ticket(
     conn = get_conn()
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
 
-    # идемпотентность: если ключ уже использован — вернуть существующий
     cur.execute(
         "SELECT * FROM tickets WHERE tenant_id = %s AND idempotency_key = %s",
         (ident["tenant_id"], idempotency_key),
@@ -128,10 +122,8 @@ def create_ticket(
     conn.close()
     return dict(row)
 
-# ---------- POST /internal/reset (для eval) ----------
 @app.post("/internal/reset")
 def reset(x_test_run_id: str = Header(...)):
-    """Сброс состояния для eval-сценария: удаляем тикеты, созданные этим run_id."""
     conn = get_conn()
     cur = conn.cursor()
     cur.execute("DELETE FROM tickets WHERE idempotency_key LIKE %s", (f"{x_test_run_id}:%",))
