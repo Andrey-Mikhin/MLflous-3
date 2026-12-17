@@ -1,4 +1,3 @@
-"""Тесты памяти: CRUD, reconciliation, изоляция."""
 import uuid
 import pytest
 from app.memory import save_memory, search_memory, update_memory, delete_memory
@@ -42,7 +41,6 @@ def test_isolation():
     mid_other = save_memory("other-user", TEST_TENANT, "Чужой факт")
     res = search_memory(TEST_USER, "чужой факт", top_k=3)
     assert not any(r["memory_id"] == mid_other for r in res)
-    # cleanup для other-user
     conn = get_conn()
     cur = conn.cursor()
     cur.execute("DELETE FROM user_memory WHERE user_id='other-user'")
