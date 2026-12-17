@@ -14,7 +14,6 @@ TOKENS = {
     "boris": "boris-token-dev",
 }
 
-# Фиксированная смесь запросов
 QUERIES = [
     ("alice", "Можно загрузить файл 800 МиБ на Team?"),
     ("alice", "Есть ли сейчас проблема с загрузкой у нас?"),
@@ -50,11 +49,9 @@ async def one_request(client: httpx.AsyncClient, user_id: str, message: str) -> 
 
 async def run_level(concurrency: int, total: int, warmup: int = 5) -> dict:
     client = httpx.AsyncClient()
-    # прогрев
     for i in range(warmup):
         u, m = QUERIES[i % len(QUERIES)]
         await one_request(client, u, m)
-    # основной прогон
     results = []
     sem = asyncio.Semaphore(concurrency)
 
