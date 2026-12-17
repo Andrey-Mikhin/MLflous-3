@@ -1,12 +1,10 @@
 import os
-import json
 import uuid
 import httpx
 from pydantic import BaseModel, Field
 
 DOMAIN_URL = os.getenv("DOMAIN_URL", "http://localhost:8001")
 
-# ---------- Схемы аргументов ----------
 class SearchKnowledgeArgs(BaseModel):
     query: str = Field(..., min_length=1, max_length=500)
     top_k: int = Field(5, ge=1, le=10)
@@ -55,7 +53,6 @@ TOOL_SCHEMAS = [
     }},
 ]
 
-# ---------- Исполнение ----------
 async def execute_tool(name: str, args: dict, user_ctx: dict, proposal_id: str | None = None) -> dict:
     headers = {"X-User-Id": user_ctx["user_id"]}
 
@@ -66,7 +63,6 @@ async def execute_tool(name: str, args: dict, user_ctx: dict, proposal_id: str |
         cfg = load_config()
         query = a.query
         try:
-            # HyDE-lite: генерируем гипотетический ответ и ищем по нему
             from openai import AsyncOpenAI
             from app.config import LLM_BASE_URL, LLM_API_KEY, MODEL_NAME
             client = AsyncOpenAI(base_url=LLM_BASE_URL, api_key=LLM_API_KEY)
