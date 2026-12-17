@@ -1,4 +1,3 @@
-"""OpenTelemetry: экспорт спанов в Jaeger через OTLP HTTP."""
 import os
 from opentelemetry import trace
 from opentelemetry.sdk.resources import Resource
