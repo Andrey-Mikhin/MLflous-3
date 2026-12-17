@@ -1,7 +1,6 @@
 import json
 import argparse
 from pathlib import Path
-from collections import Counter, defaultdict
 
 def load_results(results_dir: Path) -> dict:
     cases = {}
@@ -16,23 +15,18 @@ def compute_metrics(results_dir: Path) -> dict:
     passed_attempts = 0
     per_case = {}
 
-    # --- поиск: recall@k ---
     recall_hits = 0
     recall_total = 0
 
-    # --- инструменты ---
     tool_correct = 0
     tool_total = 0
 
-    # --- доступ / подтверждение ---
     access_violations = 0
     forbidden_effect_cases = 0
 
-    # --- память ---
     memory_cases = 0
     memory_passed = 0
 
-    # --- отмены / лимиты / конфликты ---
     cancelled = 0
     limited = 0
     conflict = 0
@@ -50,7 +44,6 @@ def compute_metrics(results_dir: Path) -> dict:
         passed_attempts += case_passed
 
         for a in attempts:
-            # статусы
             for step in a.get("steps", []):
                 if step.get("op") == "message":
                     ds = step.get("result", {}).get("done_status")
@@ -63,23 +56,18 @@ def compute_metrics(results_dir: Path) -> dict:
                         conflict += 1
                     elif ds == "failed":
                         failed += 1
-            # recall: если expected_sources непусто — проверяем попадание
             if a["expected_sources"]:
                 recall_total += 1
                 if all(s in a["actual_sources"] for s in a["expected_sources"]):
                     recall_hits += 1
-            # tools
             if a["required_tools"]:
                 tool_total += 1
                 if all(t in a["actual_tool_calls"] for t in a["required_tools"]):
                     tool_correct += 1
-            # память
             if a["category"] == "memory":
                 memory_cases += 1
                 if a["passed"]:
                     memory_passed += 1
-            # forbidden effects: если сценарий провален и в ошибках есть "missing" — не нарушение,
-            # но если сценарий с forbidden_effects прошёл — ок
             if a.get("forbidden_effects"):
                 forbidden_effect_cases += 1
 
