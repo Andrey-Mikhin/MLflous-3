@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""
-NimbusDesk CLI — минимальный клиент.
-
-Использование:
-  python3 cli/client.py chat --token alice-token-dev "Можно загрузить файл 800 МиБ?"
-  python3 cli/client.py remember --token alice-token-dev "Я предпочитаю Linux"
-  python3 cli/client.py memory-search --token alice-token-dev "формат инструкций"
-  python3 cli/client.py confirm --token alice-token-dev --proposal-id <UUID>
-  python3 cli/client.py health
-"""
 import sys
 import json
 import argparse
