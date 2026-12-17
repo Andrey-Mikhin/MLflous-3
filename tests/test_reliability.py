@@ -1,4 +1,3 @@
-"""Тесты идемпотентности и прав доступа через domain-сервис."""
 import uuid
 import httpx
 import pytest
@@ -36,7 +35,6 @@ def test_create_ticket_idempotent():
     r2 = httpx.post(f"{DOMAIN}/tickets", headers={**_headers("alice"), "Idempotency-Key": key}, json=body)
     assert r1.status_code == 200 and r2.status_code == 200
     assert r1.json()["ticket_id"] == r2.json()["ticket_id"]
-    # cleanup
     conn = None
     try:
         from app.db import get_conn
