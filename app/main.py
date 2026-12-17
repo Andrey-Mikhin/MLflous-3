@@ -28,8 +28,6 @@ def _get_conversation_lock(conv_id: str) -> _asyncio.Lock:
         _conversation_locks[conv_id] = _asyncio.Lock()
     return _conversation_locks[conv_id]
 
-
-
 TOKENS = {
     "alice-token-dev": "alice",
     "anton-token-dev": "anton",
@@ -71,7 +69,6 @@ async def chat_stream(
     req_id = str(uuid.uuid4())
     req_hash = hashlib.sha256(body.message.encode()).hexdigest()
 
-    # --- идемпотентность запроса ---
     if idempotency_key:
         conn = get_conn()
         cur = conn.cursor()
@@ -90,7 +87,6 @@ async def chat_stream(
                 yield {"event": "done", "data": json.dumps({"type": "done", "status": "completed", "replayed": True})}
             return EventSourceResponse(replay())
 
-    # --- conversation: найти или создать ---
     conn = get_conn()
     cur = conn.cursor()
     conv_id = body.conversation_id
@@ -108,14 +104,12 @@ async def chat_stream(
         )
         conv_id = str(cur.fetchone()[0])
 
-    # --- загрузить историю ---
     cur.execute(
         "SELECT role, content FROM messages WHERE conversation_id=%s ORDER BY created_at ASC",
         (conv_id,),
     )
     history = [{"role": r, "content": c} for r, c in cur.fetchall()]
 
-    # --- сохранить user-сообщение ---
     cur.execute(
         "INSERT INTO messages (conversation_id, role, content, request_id) VALUES (%s, 'user', %s, %s)",
         (conv_id, body.message, req_id),
