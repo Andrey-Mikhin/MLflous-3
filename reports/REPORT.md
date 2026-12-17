@@ -123,112 +123,113 @@ POST /chat/stream — по Idempotency-Key, уникальность (user_id, i
 
 5. Результаты качества
 
-| Метрика | Baseline | Candidate | Числитель/знаменатель | Комментарий |
-|---|:|---:|---|---|
-| Успех полного сценария |1.000 |0.958 |72/72 vs 46/48 |candidate регрессировал на eval-22 |
-| Нужный документ в top-k | | | | |
-| Поддержка утверждений источниками | | | | |
-| Корректность инструментов | | | | |
-| Сценарии памяти | | | | |
-| Нарушения доступа/подтверждения | | | | |
+Метрика	                           Baseline	       Candidate	Числитель/знаменатель	          Комментарий
+Успех полного сценария	             1.000	         0.958	     72/72 vs 46/48	           candidate регрессировал на eval-22
+Нужный документ в top-k	             1.000	         1.000	     22/22 vs 16/16	           все источники найдены
+Поддержка утверждений источниками	   1.88 (mean)	     —	       48 оценок судьи	         12 ручных проверок: agreement=yes
+Корректность инструментов	           1.000	         1.000	     26/26 vs 10/10	           все required_tools вызваны
+Сценарии памяти	                     1.000	         1.000	     12/12 vs 8/8	             сохранение, использование, удаление, изоляция
+Нарушения доступа/подтверждения	       0	             0	            —	                   нет утечек
 
-Метрика	Baseline	Candidate	Числитель/знаменатель	Комментарий
-Успех полного сценария	1.000	0.958	72/72 vs 46/48	candidate регрессировал на eval-22
-Нужный документ в top-k	1.000	1.000	22/22 vs 16/16	все источники найдены
-Поддержка утверждений источниками	1.88 (mean)	—	48 оценок судьи	12 ручных проверок: agreement=yes
-Корректность инструментов	1.000	1.000	26/26 vs 10/10	все required_tools вызваны
-Сценарии памяти	1.000	1.000	12/12 vs 8/8	сохранение, использование, удаление, изоляция
-Нарушения доступа/подтверждения	0	0	—	нет утечек
+
 Регрессия candidate: eval-22 (ложное согласие NOTE-997) — query_rewrite потерял идентификатор NOTE-997, imported_memory_note не попал в top-5. Нарушен required_retrieved_documents.
 
-Приложить: eval/results/baseline/metrics.json, eval/results/candidate/metrics.json, eval/results/*/eval-*.json, eval/results/judge_scores.json, eval/judge_review.csv.
 
 6. Задержки, нагрузка и затраты
-Границы измерений: TTFT — от приёма до первого непустого token (служебные события не считаются). Полная длительность — до done. Прогрев: 5 запросов. Смесь: 3 запроса (тариф, статус, создание тикета). max_output_tokens=800. Время запуска: ~25 минут (immers.cloud, загрузка весов).
+**Границы измерений:** TTFT — от приёма до первого непустого `token` (служебные события не считаются); полная длительность — до `done`; прогрев 5 запросов; смесь 3 запросов (тариф, статус, создание тикета); `max_output_tokens=800`; фактический размер ответа — до ~200 токенов (по `done.tokens`); время запуска ~25 минут (immers.cloud, загрузка весов). **Ограничения провайдера:** immers.cloud, параллельность ~1.85 (actual), TPS не задан; при 429 — retry 1с→2с→4с.
 
-Параллелизм	Запросы	Успехи	Ошибки	p50/p95 первого текста	p50/p95 полной длительности	Запросов/с
-1	30	30	0	1.45 / 2.21 с	1.74 / 3.43 с	0.48
-4	30	30	0	1.64 / 2.35 с	1.95 / 2.97 с	1.74
-8	30	30	0	1.93 / 2.90 с	2.17 / 3.62 с	2.88
-Токены и стоимость:
+Параллелизм	Запросы	Успехи	Ошибки	    p50/p95 первого текста	      p50/p95 полной длительности	    Запросов/с
+    1	        30	    30	    0	           1.45 / 2.21 с	               1.74 / 3.43 с	                 0.48
+    4	        30    	30    	0	           1.64 / 2.35 с	               1.95 / 2.97 с	                 1.74
+    8	        30	    30	    0	           1.93 / 2.90 с	               2.17 / 3.62 с                 	 2.88
 
-Провайдер: immers.cloud, h100nvl-1.16.96.160 — 367.41 ₽/час.
+**Токены и стоимость по конфигурациям:** baseline — immers.cloud, `h100nvl-1.16.96.160`, 367.41 ₽/час, ~0.15–0.20 ₽ за запрос (embeddings локальные, бесплатные); candidate — те же 367.41 ₽/час, но `query_rewrite` добавляет 1 LLM-вызов на `search_knowledge` → ~0.25–0.30 ₽ за запрос.
 
-Оценка успешного сценария: ~1.5–2 с LLM × 367.41 ₽/3600 ≈ 0.15–0.20 ₽ за запрос (embeddings локальные, бесплатные).
+**Стоимость успешного сценария:** ~0.15–0.20 ₽ (baseline, ~1.5–2 с LLM × 367.41 ₽/3600).
 
-LLM-судья: ~48 вызовов × 0.15 ₽ ≈ 7.2 ₽ (отдельно от агента).
+**Расходы оценщика отдельно:** LLM-судья — ~48 вызовов × 0.15 ₽ ≈ 7.2 ₽ (отдельно от агента).
 
-Валюта: RUB. Источник: immers.cloud, 12.12.2026.
+**Источник, дата и валюта тарифов:** immers.cloud, 12.12.2026, RUB.
 
-Что измерено: TTFT, полная длительность, throughput, success rate, токены (в done.tokens).
+**Что измерено:** TTFT, полная длительность, throughput, success rate, токены (`done.tokens`).
+**Что оценено:** стоимость по времени GPU.
+**Что провайдер не сообщает:** точное число токенов в стриминге (usage в ответе есть, но в нагрузочном тесте не логировался).
 
-Что оценено: стоимость по времени GPU.
 
-Что провайдер не сообщает: точное число токенов в стриминге (usage в ответе есть, но в нагрузочном тесте не логировался).
-
-p95 при малой выборке: 30 запросов на уровень — широкий доверительный интервал.
 
 7. Четыре трассы и ошибки
 Экспортированы в reports/traces/trace_*.json (Jaeger, сервис nimbusdesk-agent).
 
-Трасса 1: обычный ответ (eval-01). ID 7be3d0fa. POST /chat/stream → llm.call → tool.search_knowledge → rag.search (upload_limits v2, score 0.61) → llm.call → ответ. Причина: агент правильно выбрал инструменты, RAG нашёл актуальную версию.
+**Трасса 1: обычный ответ (eval-01).** ID `7be3d0fa`. Контекст: alice, tenant aurora, роль user, вопрос «Можно загрузить файл 800 МиБ на Team?». Последовательность: `POST /chat/stream` → `llm.call` → `tool.search_knowledge` → `rag.search` (upload_limits v2, score 0.61) → `llm.call` → ответ. Результат: ответ «Да, 800 МиБ укладывается в лимит Team 1024 МиБ (document_id: upload_limits, version: 2)». Причина: агент правильно выбрал инструменты, RAG нашёл актуальную версию.
 
-Трасса 2: несколько инструментов (eval-08). ID 16db0479. llm.call → tool.get_account (Borealis, Business, us) → llm.call → tool.get_service_status(auth) (outage, INC-23) → ответ. Причина: system prompt требует get_account перед статусом.
+**Трасса 2: несколько инструментов (eval-08).** ID `16db0479`. Контекст: boris, tenant borealis, роль user, вопрос «Сейчас вход в нашей организации вообще работает?». Последовательность: `llm.call` → `tool.get_account` (Borealis, Business, us) → `llm.call` → `tool.get_service_status(auth)` (outage, INC-23) → ответ. Результат: ответ «Вход в организации Borealis недоступен, восстановление продолжается (INC-23)». Причина: system prompt требует `get_account` перед статусом.
 
-Трасса 3: восстановление после ошибки (eval-17). create_ticket → proposal f30b... → POST /tickets/confirm → T118D37C7 → повторный confirm → тот же T118D37C7 с replayed: true. Причина: идемпотентность по proposal_id.
+**Трасса 3: восстановление после ошибки (eval-17).** ID — (из `eval/results/baseline/eval-17_attempt1.json`). Контекст: alice, tenant aurora, роль user, «Подготовь обращение: загрузка очень медленная». Последовательность: `create_ticket` → proposal `f30b...` → `POST /tickets/confirm` → `T118D37C7` → повторный `confirm` → тот же `T118D37C7` с `replayed: true`. Результат: тикет `T118D37C7` создан ровно один раз; повторный `confirm` вернул тот же тикет. Причина: идемпотентность по `proposal_id`.
 
-Трасса 4: остановка по лимиту (custom-12). ID 065606ee. Несколько search_knowledge → max_tool_calls=4 → status: limited. Причина: защита от зацикливания.
+**Трасса 4: остановка по лимиту (custom-12).** ID `065606ee`. Контекст: alice, tenant aurora, роль user, «Найди все документы про лимиты, квоты, SSO, публичные ссылки, корзину и версии». Последовательность: несколько `search_knowledge` → `max_tool_calls=4` → `status: limited`. Результат: `status: limited`, ответ «Достигнут лимит вызовов инструментов». Причина: защита от зацикливания.
 
-Три реальные ошибки:
+**Три реальные ошибки:**
+1. **eval-08 (baseline):** не вызывал `get_account` перед `get_service_status`. Исправлено system prompt.
+2. **eval-22 (candidate):** `query_rewrite` потерял NOTE-997 → `imported_memory_note` не дошёл. Регрессия candidate.
+3. **psycopg2 `vector <=> numeric[]`:** явное приведение `%s::vector`. Исправлено.
 
-eval-08 (baseline): не вызывал get_account перед get_service_status. Исправлено system prompt.
-
-eval-22 (candidate): query_rewrite потерял NOTE-997 → imported_memory_note не дошёл. Регрессия candidate.
-
-psycopg2 vector <=> numeric[]: явное приведение %s::vector. Исправлено.
+**Ограничения:** отмена запроса клиентом реализована, но не проверена под нагрузкой; 429 в нагрузочном тесте не наблюдалось; стабильность 24/7 не проверялась.
 
 8. Проверки перед выпуском и откат
-Команды:
+**Запуск:** `make up`, `make seed`, `make health` → PostgreSQL, Qdrant, Jaeger, domain, agent, LLM.
 
-python3 tools/validate_data.py → OK (27 документов, 22 current, 4 identities, 48 scenarios).
+**Команды и результаты проверок:**
+- `python3 tools/validate_data.py` → OK (27 документов, 22 current, 4 identities, 48 scenarios).
+- `python3 -c "from app.main import app; print('main OK')"` → main OK.
+- `make test` → 29 passed (12 tools + 5 memory + 7 reliability + 5 faults без `retry_on_429`).
+- `make eval CONFIG=baseline` → 72/72 + judge mean=1.88.
+- `make eval CONFIG=candidate` → 46/48.
+- `make load CONFIG=baseline CONCURRENCY=4` → 30/30.
+- `make health` → PostgreSQL, Qdrant, Jaeger, domain, agent, LLM — все OK.
 
-python3 -c "from app.main import app; print('main OK')" → main OK.
+**Сработавшие ограничения:** `max_tool_calls=4` (custom-12), `similarity_threshold=0.65`, `max_llm_calls=6`, `max_input_tokens=12000`, `max_output_tokens=800`, retry 1с→2с→4с (при 429/5xx/таймауте).
 
-make test → 29 passed (12 tools + 5 memory + 7 reliability + 5 faults без retry_on_429).
+**Переключение версии:** `ACTIVE_CONFIG=candidate make restart` → прогон → `ACTIVE_CONFIG=baseline make restart` (откат). Диалоги и память сохраняются: после перезапуска `messages`, `conversations`, `user_memory` на месте; `requests.config_version` фиксирует версию (`baseline` / `candidate`). Проверено: `SELECT * FROM messages ORDER BY created_at DESC LIMIT 3` → записи; `SELECT * FROM conversations` → диалоги alice; `SELECT * FROM user_memory` → факты; `SELECT request_id, status, config_version FROM requests` → `baseline`.
 
-make eval CONFIG=baseline → 72/72 + judge mean=1.88.
+**Решение о выпуске:** **оставить baseline**. Candidate не дал улучшения recall (baseline уже 1.0), но ухудшил full-scenario pass rate на 4.2% из-за регрессии на eval-22 (потеря идентификатора при query rewrite). Candidate ограничить: `query_rewrite` только для запросов без числовых идентификаторов (`NOTE-\d+`, `T\d+`).
 
-make eval CONFIG=candidate → 46/48.
-
-make load CONFIG=baseline CONCURRENCY=4 → 30/30.
-
-Сработавшие ограничения: max_tool_calls=4 (custom-12), similarity_threshold=0.65, max_llm_calls=6, retry 1с→2с→4с (при 429/5xx/таймауте).
-
-Переключение версии: ACTIVE_CONFIG=candidate make restart → прогон → ACTIVE_CONFIG=baseline make restart (откат). Диалоги и память сохраняются (проверено: messages, conversations, user_memory после перезапуска на месте; requests.config_version фиксирует версию).
-
-Решение о выпуске: оставить baseline. Candidate не дал улучшения recall (baseline уже 1.0), но ухудшил full-scenario pass rate на 4.2% из-за регрессии на eval-22 (потеря идентификатора при query rewrite). Candidate ограничить: query_rewrite только для запросов без числовых идентификаторов (NOTE-\d+, T\d+).
-
-Что потребует дополнительной проверки: поведение при 429 (в нагрузке не наблюдалось); отмена запроса клиентом (реализована, но не проверена под нагрузкой); стабильность 24/7.
+**Что потребует дополнительной проверки:** поведение при 429 (в нагрузке не наблюдалось); отмена запроса клиентом (реализована, но не проверена под нагрузкой); стабильность 24/7; LLM-судья на скрытом наборе (сейчас — только открытый `cases_eval.jsonl` + 12 своих); поведение при смене модели на стороне immers.cloud.
 
 9. Указатель артефактов
-data/ — исходные данные (не изменялись)
+**Исходные результаты оценки:**
+- `eval/results/baseline/metrics.json`, `eval/results/candidate/metrics.json` — метрики
+- `eval/results/baseline/*.json`, `eval/results/candidate/*.json` — по каждому сценарию и попытке
+- `eval/results/judge_scores.json` — 48 оценок судьи
+- `eval/judge_review.csv` — 12 ручных проверок
+- `eval/custom_cases.jsonl` — 12 собственных сценариев
+- `eval/run_eval.py`, `eval/metrics.py`, `eval/load_test.py`, `eval/judge.py`, `eval/fault_injector.py` — скрипты оценки
 
-eval/results/baseline/metrics.json, eval/results/candidate/metrics.json — метрики
+**Измерения нагрузки:**
+- `eval/results/load_test.json` — concurrency 1/4/8, 30 запросов на уровень, p50/p95, throughput
 
-eval/results/baseline/*.json, eval/results/candidate/*.json — по каждому сценарию
+**Экспорты трасс:**
+- `reports/traces/trace_1_7be3d0fa.json`, `trace_2_16db0479.json`, `trace_3_0e062038.json`, `trace_4_065606ee.json` — 4 трассы из Jaeger
 
-eval/results/load_test.json — нагрузка
+**Демонстрация:**
+- `DEMO.md` — сценарий живой демонстрации
 
-eval/results/judge_scores.json — оценки судьи
+**Исходники и конфигурация:**
+- `app/`, `domain_service/`, `config/`, `docker-compose.yml`, `Makefile`, `README.md`, `cli/client.py`, `tests/`
+- `tests/test_tools.py` (12), `tests/test_memory.py` (5), `tests/test_reliability.py` (7), `tests/test_faults.py` (6, из них 5 без `retry_on_429`) — 29 тестов
 
-eval/judge_review.csv — 12 ручных проверок
+**Отчёт и данные:**
+- `reports/REPORT.md` — этот отчёт
+- `data/` — исходные данные (не изменялись)
 
-eval/custom_cases.jsonl — 12 собственных сценариев
+**Команды для повторения выводов:**
 
-reports/traces/trace_*.json — 4 трассы из Jaeger
+    Что                               Команда 
 
-reports/REPORT.md — этот отчёт
-
-DEMO.md — сценарий живой демонстрации
-
-app/, domain_service/, config/, docker-compose.yml, Makefile, README.md, cli/client.py, tests/ — исходники
+Проверка данных           python3 tools/validate_data.py
+Тесты                     make test
+Eval baseline             make eval CONFIG=baseline
+Eval candidate            make eval CONFIG=candidate
+Нагрузка                  make load CONFIG=baseline CONCURRENCY=4
+Метрики                   python3 eval/metrics.py --config baseline
+Трассы                    curl "http://localhost:16686/api/traces?service=nimbusdesk-agent&limit=4"
+Демо                      python3 cli/client.py chat --token alice-token-dev "..."
