@@ -1,4 +1,3 @@
-"""Тесты инструментов: валидация аргументов, схемы, права."""
 import pytest
 from pydantic import ValidationError
 from app.tools import (
@@ -43,7 +42,7 @@ def test_ticket_id_format():
     a = GetTicketArgs(ticket_id="T100")
     assert a.ticket_id == "T100"
     with pytest.raises(ValidationError):
-        GetTicketArgs(ticket_id="t100")  # нижний регистр запрещён
+        GetTicketArgs(ticket_id="t100")
     with pytest.raises(ValidationError):
         GetTicketArgs(ticket_id="12345")
 
