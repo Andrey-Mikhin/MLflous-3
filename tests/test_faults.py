@@ -1,4 +1,3 @@
-"""Тесты обработки сбоев: Qdrant down, LLM timeout, 429, tool validation, lost write."""
 import asyncio
 import pytest
 from app.agent import run_agent
@@ -21,19 +20,15 @@ async def _collect(gen):
 
 
 def test_qdrant_down():
-    """Qdrant недоступен → агент всё равно отвечает (без RAG), status=completed."""
     with qdrant_down():
         events = asyncio.run(_collect(run_agent(
             "Можно загрузить файл 800 МиБ?", USER_CTX, config=CFG)))
     done = [e for e in events if e["type"] == "done"]
     assert len(done) == 1
-    # search_knowledge упадёт, но execute_tool ловит ошибку и возвращает error,
-    # агент получает error и отвечает без источников
     assert done[0]["status"] in ("completed", "failed")
 
 
 def test_llm_timeout():
-    """LLM таймаут → status=failed с понятной ошибкой."""
     with llm_timeout():
         events = asyncio.run(_collect(run_agent(
             "тест", USER_CTX, config=CFG)))
@@ -44,7 +39,6 @@ def test_llm_timeout():
 
 
 def test_llm_rate_limit():
-    """LLM 429 после retry → status=failed с упоминанием 429."""
     with llm_rate_limit():
         events = asyncio.run(_collect(run_agent(
             "тест", USER_CTX, config=CFG)))
@@ -55,7 +49,6 @@ def test_llm_rate_limit():
 
 
 def test_tool_validation_error():
-    """Неверный вызов инструмента → status=failed."""
     with tool_validation_error():
         events = asyncio.run(_collect(run_agent(
             "тест", USER_CTX, config=CFG)))
@@ -65,11 +58,8 @@ def test_tool_validation_error():
 
 
 def test_lost_write_response():
-    """Потеря ответа после записи → ошибка, но идемпотентность спасает."""
-    # проверяем, что /tickets/confirm возвращает 500 при потере
     import httpx
     from app.db import get_conn
-    # создаём proposal
     conn = get_conn()
     cur = conn.cursor()
     cur.execute(
@@ -86,10 +76,8 @@ def test_lost_write_response():
             headers={"Authorization": "Bearer alice-token-dev", "Content-Type": "application/json"},
             json={"proposal_id": str(pid), "title": "test", "description": "test"},
         )
-    # 500 — потеря ответа, но proposal не помечен consumed
     assert r.status_code == 500
 
-    # cleanup
     conn = get_conn()
     cur = conn.cursor()
     cur.execute("DELETE FROM ticket_proposals WHERE proposal_id=%s", (str(pid),))
@@ -98,9 +86,7 @@ def test_lost_write_response():
 
 
 def test_retry_on_429_succeeds():
-    """call_llm_with_retry успешно повторяет после 429 (имитация)."""
     from app.agent import call_llm_with_retry
-    # реальный вызов — если LLM вернёт 429, retry сработает
     async def _test():
         resp = await call_llm_with_retry(
             messages=[{"role": "user", "content": "Say OK"}],
