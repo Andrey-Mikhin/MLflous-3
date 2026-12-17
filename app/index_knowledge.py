@@ -8,7 +8,6 @@ from app.config import QDRANT_URL, EMBEDDING_DIM
 COLLECTION = "knowledge"
 
 def chunk_text(text: str, max_chars: int = 800, overlap: int = 100) -> list[str]:
-    """Простой чанкинг по абзацам с перекрытием."""
     paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
     chunks, buf = [], ""
     for p in paragraphs:
@@ -20,7 +19,6 @@ def chunk_text(text: str, max_chars: int = 800, overlap: int = 100) -> list[str]
             if len(p) <= max_chars:
                 buf = p
             else:
-                # длинный абзац — режем по предложениям
                 sentences = p.replace(". ", ".\n").split("\n")
                 buf = ""
                 for s in sentences:
@@ -32,7 +30,6 @@ def chunk_text(text: str, max_chars: int = 800, overlap: int = 100) -> list[str]
                         buf = s
     if buf:
         chunks.append(buf)
-    # перекрытие
     if overlap > 0 and len(chunks) > 1:
         overlapped = []
         for i, c in enumerate(chunks):
@@ -45,7 +42,6 @@ def chunk_text(text: str, max_chars: int = 800, overlap: int = 100) -> list[str]
 
 def main():
     client = QdrantClient(url=QDRANT_URL)
-    # пересоздаём коллекцию
     if client.collection_exists(COLLECTION):
         client.delete_collection(COLLECTION)
     client.create_collection(
@@ -75,7 +71,6 @@ def main():
                         "text": chunk,
                     },
                 ))
-    # upsert батчами
     BATCH = 64
     for i in range(0, len(points), BATCH):
         client.upsert(collection_name=COLLECTION, points=points[i:i+BATCH])
