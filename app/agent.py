@@ -21,15 +21,10 @@ def clean_text(text: str) -> str:
     return REASONING_RE.sub("", text).strip()
 
 def _estimate_tokens(text: str) -> int:
-    """Грубая оценка: 1 токен ≈ 4 символа для русского/английского."""
     return max(1, len(text) // 4)
 
 def truncate_context(system_prompt: str, history: list[dict], user_message: str,
                      memory_facts: list[dict], max_tokens: int = 12000) -> tuple[str, list[dict], str]:
-    """Усечение контекста при переполнении.
-    Приоритет: system → user → memory → history (старые отбрасываются первыми).
-    Возвращает (system_prompt, history, user_message) — усечённые.
-    """
     base = _estimate_tokens(system_prompt) + _estimate_tokens(user_message)
     if base >= max_tokens:
         allowed = max_tokens - _estimate_tokens(user_message) - 100
@@ -64,7 +59,6 @@ def truncate_context(system_prompt: str, history: list[dict], user_message: str,
 
 
 async def call_llm_with_retry(messages, tools, cfg, max_attempts: int = 3):
-    """Вызов LLM с retry при 429/5xx/таймауте. Экспоненциальная задержка 1с→2с→4с."""
     import openai as _openai
     last_err = None
     for attempt in range(1, max_attempts + 1):
@@ -92,7 +86,6 @@ async def call_llm_with_retry(messages, tools, cfg, max_attempts: int = 3):
             raise
         if attempt < max_attempts:
             delay = 2 ** (attempt - 1)
-            print(f"[retry] attempt {attempt} failed: {last_err}; sleep {delay}s", flush=True)
             await asyncio.sleep(delay)
     raise RuntimeError(f"LLM failed after {max_attempts} attempts: {last_err}")
 
@@ -110,7 +103,6 @@ async def run_agent(
     max_llm_calls = limits["max_llm_calls"]
     max_tool_calls = limits["max_tool_calls"]
 
-    # ---- ПАМЯТЬ ----
     try:
         memory_facts = search_memory(user_ctx["user_id"], user_message, top_k=3)
     except Exception:
@@ -123,7 +115,6 @@ async def run_agent(
         ) + "\n[/ПАМЯТЬ]\nИспользуй эти факты, если они релевантны вопросу."
         system_prompt = system_prompt + memory_block
 
-    # --- бюджет контекста ---
     max_input = limits.get("max_input_tokens", 12000)
     system_prompt, history, user_message = truncate_context(
         system_prompt, conversation_history or [], user_message, memory_facts, max_input
@@ -150,7 +141,6 @@ async def run_agent(
                 span.set_attribute("llm.temperature", cfg["model"]["temperature"])
                 span.set_attribute("llm.max_tokens", cfg["model"]["max_output_tokens"])
                 span.set_attribute("llm.call_index", llm_calls)
-                # обезличенный снимок контекста (без секретов, только роли и усечённый текст)
                 snapshot = [
                     {"role": m.get("role", "?"), "content": (m.get("content") or "")[:200]}
                     for m in messages
