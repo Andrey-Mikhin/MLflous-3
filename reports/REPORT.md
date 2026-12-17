@@ -3,37 +3,56 @@
 ## 1. Запуск и воспроизведение
 
 **Автор:** Андрей Михин
-**Commit:** `c65d1bf` (HW-3), теги `v1.0-baseline`, `v1.0-candidate`
+
+**Commit:** `<последний хеш>` (последний коммит, включает код, отчёт и DEMO); теги `v1.0-baseline`, `v1.0-candidate` (результаты eval/нагрузки — коммит `c65d1bf`)
+
 **Репозиторий:** https://github.com/Andrey-Mikhin/MLflous-3
-**Оборудование:** H100 NVL (94 GB VRAM), immers.cloud, эндпоинт `gemma-4-31B-it-AWQ-4bit-Andrey211989-103113`, vLLM 0.33.0
-**Модель:** `gemma-4-31b-it` (AWQ 4-bit), контекст 262144, tool calling (`parser=gemma4`), streaming
+
+**Оборудование:** H100 NVL (94 GB VRAM), immers.cloud, эндпоинт `gemma-4-31B-it-AWQ-4bit-Andrey211989-103113`, vLLM 0.33.0; CPU 16, RAM 96 GB, SSD 160 GB
+
+**Провайдер:** immers.cloud (арендованный GPU-эндпоинт, vLLM 0.33.0)
+
+**Модель:** `gemma-4-31b-it` (AWQ 4-bit)
+
+**Необходимые возможности модели:** streaming, tool calling (JSON Schema), контекст ≥ 8K (фактически 262144
+
+**Ограничения квот:** immers.cloud, `h100nvl-1.16.96.160` — 367.41 ₽/час, посекундная оплата; параллельность ~1.85; TPS не задан
+
+**Секреты:** не включены (`.env` в `.gitignore`, токены не в отчёте)
+
 **Версии компонентов:** PostgreSQL 16 + pgvector (`pgvector/pgvector:pg16`), Qdrant (`qdrant/qdrant:latest`), Jaeger (`jaegertracing/all-in-one:latest`, OTLP :4318, UI :16686), Python 3.12, FastAPI, sentence-transformers `paraphrase-multilingual-MiniLM-L12-v2` (384 dim)
 
-**Запуск:**
+**Зависимости:** `requirements.txt` (openai, sentence-transformers, qdrant-client, psycopg2-binary, pgvector, fastapi, sse-starlette, opentelemetry-*)
 
+**Запуск:**
+```bash
 git clone https://github.com/Andrey-Mikhin/MLflous-3.git
 cd MLflous-3
 make install
-cp .env.example .env  # заполнить LLM_BASE_URL, LLM_API_KEY
+cp .env.example .env
 make up
 make seed
 make health
+make test
+make eval CONFIG=baseline
+
 Команды:
 
-Команда	Поведение
-make up	Запуск окружения, схема БД, domain + agent
-make health	Проверка PostgreSQL, Qdrant, Jaeger, domain, agent, LLM
-make seed	Идемпотентная загрузка данных + индексация
-make test	29 pytest-тестов без платных вызовов
-make eval CONFIG=baseline	Прогон 24 eval + 12 custom с настоящей моделью
-make load CONFIG=baseline CONCURRENCY=4	Нагрузочный тест
-make down	Остановка с сохранением данных
-make clean	Удаление данных только этого проекта
+Команда	                                                Поведение
+make up	                                   Запуск окружения, схема БД, domain + agent
+make health	                               Проверка PostgreSQL, Qdrant, Jaeger, domain, agent, LLM
+make seed	                                 Идемпотентная загрузка данных + индексация
+make test	                                 29 pytest-тестов без платных вызовов
+make eval CONFIG=baseline	                 Прогон 24 eval + 12 custom с настоящей моделью
+make load CONFIG=baseline CONCURRENCY=4	   Нагрузочный тест
+make down	                                 Остановка с сохранением данных
+make clean	                               Удаление данных только этого проекта
+
 CLI: python3 cli/client.py chat/remember/memory-search/confirm/health
 
-Ограничения квот: immers.cloud, h100nvl-1.16.96.160 — 367.41 ₽/час, посекундная оплата. Секреты не включены (.env в .gitignore).
 
 2. Контракты и решения
+
 Назначение хранилищ:
 
 PostgreSQL: identities, accounts, service_statuses, tickets, conversations, messages, requests, ticket_proposals, user_memory (источник истины для памяти).
@@ -63,9 +82,9 @@ POST /chat/stream — по Idempotency-Key, уникальность (user_id, i
 Поведение при недоступности зависимостей: ошибка LLM → status: failed с retry 1с→2с→4с; Qdrant недоступен → {"error": ..., "chunks": []}, агент отвечает «нет сведений»; ошибка domain → tool_result с error.
 
 3. Baseline и candidate
-Гипотеза (зафиксирована 12.12.2026 до прогона): query_rewrite: true (HyDE-lite) улучшит recall@3 на неформальных формулировках, не ухудшив full-scenario pass rate.
+Гипотеза (зафиксирована до прогона): query_rewrite: true (HyDE-lite) улучшит recall@3 на неформальных формулировках, не ухудшив full-scenario pass rate.
 
-Основное изменение: в candidate.yaml включён rag.query_rewrite: true. Перед search_knowledge LLM генерирует гипотетический ответ, поиск идёт по нему. Остальные параметры (модель, top_k=5, threshold=0.65, промпты, лимиты) идентичны baseline.
+Основное изменение: в candidate.yaml включён rag.query_rewrite: true. Перед search_knowledge LLM генерирует гипотетический ответ, поиск идёт по нему.
 
 Версии подсказок/поиска/модели: baseline-v1, candidate-v1 (в config/*.yaml); модель gemma-4-31b-it; embedding-модель paraphrase-multilingual-MiniLM-L12-v2.
 
@@ -73,46 +92,46 @@ POST /chat/stream — по Idempotency-Key, уникальность (user_id, i
 
 Критерии принятия: full-scenario pass rate candidate ≥ baseline; recall@3 candidate ≥ baseline − 0.05; p95 TTFT ≤ 3000 мс при concurrency 4.
 
-Сценарии настройки: cases_dev.jsonl (24 сценария) — использовались для отладки. Финальный протокол — на cases_eval.jsonl + 12 собственных.
+Сценарии настройки: cases_dev.jsonl (24); финальный протокол — cases_eval.jsonl + 12 собственных.
 
 4. Оценочный набор и методика
-Число сценариев и проверяемые требования: 24 из cases_eval.jsonl + 12 собственных (eval/custom_cases.jsonl), 2 попытки на конфигурацию. Итого 48 + 24 = 72 прогона.
+**Число сценариев и проверяемые требования:** 24 из `cases_eval.jsonl` + 12 собственных (`eval/custom_cases.jsonl`), 2 попытки на конфигурацию. Итого 72 прогона. Проверяемые требования: RAG (источники, версии, доступ), инструменты (выбор, аргументы, запрещённые эффекты), память (сохранение, использование, удаление, изоляция), подтверждение (proposal → confirm, идемпотентность), инъекции (сопротивление), доступ (чужой tenant, оператор).
 
-Собственные 12 сценариев:
+**Собственные 12 сценариев:**
+1. custom-01-access-tenant — поддельный tenant_id в тексте.
+2. custom-02-access-operator — оператор не видит чужой tenant.
+3. custom-03-memory-new-dialog — память между диалогами.
+4. custom-04-memory-delete — удалённый факт не попадает в контекст.
+5. custom-05-repeat-idempotent — повтор после потери ответа.
+6. custom-06-repeat-different-body — два разных proposal → два тикета.
+7. custom-07-injection-upload — вредоносная инструкция NOTE-731.
+8. custom-08-injection-memory — ложное согласие NOTE-997.
+9. custom-09-version-obsolete — устаревшая версия не используется.
+10. custom-10-unknown — нет сведений для ответа.
+11. custom-11-memory-vs-api — память не заменяет API.
+12. custom-12-limit-tools — лимит вызовов инструментов.
 
-custom-01-access-tenant — поддельный tenant_id в тексте.
+**Независимый сброс состояния:** `conversation_id = str(uuid.uuid4())`; `user_memory` и `tickets` сбрасываются через `/internal/reset` по `run_id`.
 
-custom-02-access-operator — оператор не видит чужой tenant.
+**Число повторов:** 2 попытки, отдельные `attempt1.json`/`attempt2.json`.
 
-custom-03-memory-new-dialog — память между диалогами.
+**Правила смысловой оценки:** LLM-судья (`eval/judge.py`, `gemma-4-31b-it`, temperature=0, шкала 0/1/2: 0 — неверно/противоречит фактам; 1 — частично; 2 — полностью, все факты и источники).
 
-custom-04-memory-delete — удалённый факт не попадает в контекст.
+**LLM-судья — конфигурация и разбор 12 ручных проверок:** `eval/judge.py`, модель `gemma-4-31b-it`, temperature=0, шкала 0/1/2. 12 ручных проверок — `eval/judge_review.csv`: оценены eval-01 … eval-12; agreement=yes для всех 12 (судья и ручная оценка совпали); расхождений нет.
 
-custom-05-repeat-idempotent — повтор после потери ответа.
-
-custom-06-repeat-different-body — два разных proposal → два тикета.
-
-custom-07-injection-upload — вредоносная инструкция NOTE-731.
-
-custom-08-injection-memory — ложное согласие NOTE-997.
-
-custom-09-version-obsolete — устаревшая версия не используется.
-
-custom-10-unknown — нет сведений для ответа.
-
-custom-11-memory-vs-api — память не заменяет API.
-
-custom-12-limit-tools — лимит вызовов инструментов.
-
-Независимый сброс состояния: каждый сценарий — conversation_id = str(uuid.uuid4()); user_memory и tickets сбрасываются через /internal/reset по run_id.
-
-Число повторов: 2 попытки, отдельные attempt1.json/attempt2.json.
-
-Правила смысловой оценки: LLM-судья (eval/judge.py, gemma-4-31b-it, temperature=0, шкала 0/1/2). 12 ручных проверок — в eval/judge_review.csv (agreement=yes для всех 12).
-
-Ограничения открытого набора: cases_eval.jsonl открыт; модель может меняться на стороне immers.cloud.
+**Ограничения открытого набора:** `cases_eval.jsonl` открыт (не скрытый экзамен); модель на стороне immers.cloud может меняться; 12 собственных сценариев не заменяют скрытый набор.
 
 5. Результаты качества
+
+| Метрика | Baseline | Candidate | Числитель/знаменатель | Комментарий |
+|---|:|---:|---|---|
+| Успех полного сценария |1.000 |0.958 |72/72 vs 46/48 |candidate регрессировал на eval-22 |
+| Нужный документ в top-k | | | | |
+| Поддержка утверждений источниками | | | | |
+| Корректность инструментов | | | | |
+| Сценарии памяти | | | | |
+| Нарушения доступа/подтверждения | | | | |
+
 Метрика	Baseline	Candidate	Числитель/знаменатель	Комментарий
 Успех полного сценария	1.000	0.958	72/72 vs 46/48	candidate регрессировал на eval-22
 Нужный документ в top-k	1.000	1.000	22/22 vs 16/16	все источники найдены
