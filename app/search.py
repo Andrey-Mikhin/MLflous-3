@@ -3,6 +3,7 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Filter, FieldCondition, MatchValue, MatchAny
 from app.rag import embed
 from app.config import QDRANT_URL
+from app.tracing import get_tracer
 
 COLLECTION = "knowledge"
 _client = None
@@ -44,8 +45,6 @@ def build_filter(tenant_id: str, role: str):
             ]),
         ],
     )
-
-from app.tracing import get_tracer
 
 def search_knowledge(query: str, tenant_id: str, role: str, top_k: int = 5):
     _tracer = get_tracer()
