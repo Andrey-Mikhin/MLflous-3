@@ -1,4 +1,3 @@
-"""Восстановление векторного индекса памяти из PostgreSQL (источник истины)."""
 from pgvector.psycopg2 import register_vector
 from app.db import get_conn
 from app.rag import embed
