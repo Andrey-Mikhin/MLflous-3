@@ -1,4 +1,3 @@
-"""LLM-судья для оценки ответов агента. Шкала: 0 (неверно), 1 (частично), 2 (полностью)."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -58,7 +57,6 @@ async def main():
     args = parser.parse_args()
 
     results_dir = Path(args.results)
-    # загрузить сценарии в dict
     cases = {}
     for line in open(args.cases, encoding="utf-8"):
         c = json.loads(line)
@@ -73,14 +71,12 @@ async def main():
         case = cases.get(case_id)
         if not case:
             continue
-        # expected из сценария
         expected_facts, expected_sources = [], []
         for s in case["steps"]:
             if s["operation"] == "message":
                 expected_facts = s.get("required_facts", [])
                 expected_sources = s.get("expected_sources", [])
                 break
-        # actual из результата — первый message-шаг
         for step in data.get("steps", []):
             if step["op"] == "message":
                 answer = step["result"].get("text", "")
