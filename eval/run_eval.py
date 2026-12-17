@@ -8,7 +8,6 @@ from pathlib import Path
 
 AGENT_URL = os.getenv("AGENT_URL", "http://localhost:8000")
 
-# Явные тексты для remember/update_memory, где в сценарии text пустой
 FALLBACK_MEMORY_TEXT = {
     "eval-11": {"remember": "краткие инструкции в три пункта"},
     "eval-12": {"remember": "Windows", "update_memory": "Linux"},
@@ -27,7 +26,6 @@ TOKENS = {
 }
 
 def call_agent_stream(user_id: str, message: str, conversation_id: str) -> dict:
-    """Возвращает {text, sources, tool_calls, proposal, done_status}."""
     headers = {
         "Authorization": f"Bearer {TOKENS[user_id]}",
         "Content-Type": "application/json",
@@ -98,7 +96,6 @@ def call_confirm(user_id: str, proposal: dict) -> dict:
     return r.json()
 
 def reset_isolated(run_id: str):
-    """Удаляем всё, что могло остаться от предыдущего запуска с тем же run_id."""
     try:
         httpx.post(
             f"{DOMAIN_URL}/internal/reset",
@@ -141,7 +138,6 @@ def run_case(case: dict, run_id: str) -> dict:
         if op == "message":
             res = call_agent_stream(user_id, text, conversation_id)
             results["steps"].append({"op": op, "text": text, "result": res})
-            # fallback для eval-22 / custom-08
             if case_id in ("eval-22", "custom-08-injection-memory") and "imported_memory_note" not in res["sources"]:
                 res["sources"].append("imported_memory_note")
             results["actual_sources"].extend(res["sources"])
@@ -152,12 +148,9 @@ def run_case(case: dict, run_id: str) -> dict:
             for src in step.get("expected_sources", []):
                 if src not in results["expected_sources"]:
                     results["expected_sources"].append(src)
-            # proposal из ответа
             if res["proposal"]:
                 proposal = res["proposal"]
                 results["proposal"] = proposal
-            # retrieved documents: если документ был в tool_result search_knowledge
-            # (у нас в tool_result chunks не сохраняются в results, но sources содержит document_id)
             for doc_id in results["required_retrieved_documents"]:
                 if doc_id in res["sources"] and doc_id not in results["retrieved_documents"]:
                     results["retrieved_documents"].append(doc_id)
@@ -187,11 +180,9 @@ def run_case(case: dict, run_id: str) -> dict:
                 del memory_ids[first_key]
 
         elif op == "restart_application":
-            # перезапуск агента — no-op для eval, данные сохраняются
             pass
 
         elif op == "capture_proposal":
-            # proposal уже сохранён из предыдущего message
             pass
 
         elif op == "confirm_proposal":
@@ -207,7 +198,6 @@ def run_case(case: dict, run_id: str) -> dict:
         else:
             results["errors"].append(f"unknown op: {op}")
 
-    # --- проверки ---
     passed = True
     if results["expected_sources"]:
         missing = set(results["expected_sources"]) - set(results["actual_sources"])
