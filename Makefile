@@ -1,6 +1,3 @@
-# ============================================================
-# NimbusDesk Agent — Makefile
-# ============================================================
 SHELL := /bin/bash
 CONFIG ?= baseline
 CONCURRENCY ?= 4
@@ -26,14 +23,12 @@ help:
 	@echo "  make schema          — применить схему БД"
 	@echo "  make index           — переиндексировать knowledge.jsonl в Qdrant"
 
-# ---------- установка ----------
 install:
 	$(PYTHON) -m venv $(VENV)
 	$(ACTIVATE) && pip install --upgrade pip && pip install -r requirements.txt
 
 deps: install
 
-# ---------- запуск ----------
 up:
 	docker compose up -d postgres qdrant jaeger
 	@echo "Ожидание PostgreSQL..."
@@ -57,7 +52,6 @@ restart:
 	@echo "domain :8001 (pid $$(cat /tmp/domain.pid 2>/dev/null))"
 	@echo "agent  :8000 (pid $$(cat /tmp/agent.pid 2>/dev/null))"
 
-# ---------- здоровье ----------
 health:
 	@echo "=== PostgreSQL ==="
 	@docker compose exec -T postgres pg_isready -U nimbus -d nimbus || echo "FAIL"
@@ -74,7 +68,6 @@ health:
 		-H "Authorization: Bearer $(shell grep LLM_API_KEY .env 2>/dev/null | cut -d= -f2)" \
 		>/dev/null && echo "OK" || echo "FAIL (проверьте .env)"
 
-# ---------- схема и данные ----------
 schema:
 	@docker compose exec -T postgres psql -U nimbus -d nimbus -c "CREATE EXTENSION IF NOT EXISTS vector;" >/dev/null
 	@$(ACTIVATE) && $(PYTHON) -c "from app.db import get_conn; c=get_conn(); cur=c.cursor(); cur.execute(open('app/schema.sql').read()); c.commit(); print('Schema OK')"
@@ -86,27 +79,22 @@ seed: schema
 index:
 	@$(ACTIVATE) && $(PYTHON) -m app.index_knowledge
 
-# ---------- тесты ----------
 test:
 	@$(ACTIVATE) && $(PYTHON) -m pytest tests/ -v --tb=short
 
-# ---------- оценка ----------
 eval:
 	@$(ACTIVATE) && $(PYTHON) eval/run_eval.py --config $(CONFIG) --attempts 2 --cases data/cases_eval.jsonl
 	@$(ACTIVATE) && $(PYTHON) eval/run_eval.py --config $(CONFIG) --attempts 2 --cases eval/custom_cases.jsonl
 	@$(ACTIVATE) && $(PYTHON) eval/metrics.py --config $(CONFIG)
 
-# ---------- нагрузка ----------
 load:
 	@$(ACTIVATE) && $(PYTHON) eval/load_test.py --levels $(CONCURRENCY) --total 30
 
-# ---------- остановка ----------
 down:
 	-pkill -f "uvicorn domain_service.main" 2>/dev/null || true
 	-pkill -f "uvicorn app.main" 2>/dev/null || true
 	docker compose down
 
-# ---------- очистка ----------
 clean:
 	@echo "ВНИМАНИЕ: удаляются ВСЕ данные этого учебного проекта:"
 	@echo "  - docker volumes (PostgreSQL, Qdrant)"
