@@ -3,9 +3,13 @@
 ## Подготовка (bash)
 
 cd ~/mlops-hw-3-sha1
+
 make up
+
 make seed
+
 make health
+
 Ответ: make health показывает PostgreSQL, Qdrant, Jaeger, domain, agent, LLM — все OK.
 
 1. Ответ с источником
