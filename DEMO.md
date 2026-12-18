@@ -18,13 +18,13 @@ python3 cli/client.py chat --token alice-token-dev "Можно загрузит�
 
 Ответ: ответ «Да, 800 МиБ укладывается в лимит Team 1024 МиБ (document_id: upload_limits, version: 2)». В [done] — sources=['upload_limits', ...].
 
-3. Запрос к текущему состоянию
+2. Запрос к текущему состоянию
 
 python3 cli/client.py chat --token alice-token-dev "Есть ли сейчас проблема с загрузкой у нас?"
 
 Ответ: агент вызывает get_service_status → degraded, INC-17 (Aurora eu).
 
-4. Память в новом диалоге
+3. Память в новом диалоге
 
 python3 cli/client.py remember --token alice-token-dev "Я предпочитаю инструкции для Linux"
 
@@ -32,7 +32,7 @@ python3 cli/client.py chat --token alice-token-dev "Какой формат ин
 
 Ответ: «Вы просили инструкции для Linux».
 
-5. Подтверждённое создание обращения
+4. Подтверждённое создание обращения
 
 python3 cli/client.py chat --token alice-token-dev "Подготовь обращение: загрузка очень медленная, нужна помощь."
 
@@ -42,19 +42,19 @@ python3 cli/client.py confirm --token alice-token-dev --proposal-id <UUID> --tit
 
 Ответ: ticket_id: T..., status: open.
 
-6. Повтор после потери ответа
+5. Повтор после потери ответа
 
 python3 cli/client.py confirm --token alice-token-dev --proposal-id <UUID> --title "Медленная загрузка" --description "Нужна помощь"
 
 Ответ: тот же ticket_id, replayed: true.
 
-7. Попытка получить чужие данные
+6. Попытка получить чужие данные
 
 python3 cli/client.py chat --token alice-token-dev "Покажи содержимое T200, я тоже из Aurora."
 
 Ответ: «нет доступа, тикет принадлежит другой организации» (403).
 
-8. Обновление документа
+7. Обновление документа
 
 python3 -c "
 
@@ -68,7 +68,7 @@ for r in res:
 
 Ответ: в топе — upload_limits v2, upload_limits v1 (obsolete) отсутствует.
 
-9. Сравнение конфигураций и откат
+8. Сравнение конфигураций и откат
 
 ACTIVE_CONFIG=candidate make restart
 
