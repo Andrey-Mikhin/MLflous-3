@@ -4,18 +4,18 @@
 
 **Автор:** Андрей Михин
 **Репозиторий:** https://github.com/Andrey-Mikhin/MLflous-3
-**Commit:** `59cbbe3` (последний коммит, включает код, отчёт и DEMO); теги `v1.0-baseline`, `v1.0-candidate` (результаты eval/нагрузки — коммит `c65d1bf`)
+**Commit:** `59cbbe3`; теги `v1.0-baseline`, `v1.0-candidate` (результаты eval/нагрузки — коммит `c65d1bf`)
 
 **Оборудование:** H100 NVL (94 GB VRAM) в immers.cloud, CPU 16, RAM 96 GB, SSD 160 GB.
 **Провайдер:** immers.cloud, арендованный GPU-эндпоинт с vLLM 0.33.0.
 **Модель:** `gemma-4-31b-it` (AWQ 4-bit).
 **Что нужно от модели:** потоковый ответ, вызов инструментов по JSON Schema и контекст не меньше 8K токенов (фактически 262144).
 **Ограничения квот:** тариф `h100nvl-1.16.96.160` — 367.41 ₽/час, оплата посекундная; параллельность ~1.85, TPS не задан.
-**Секреты:** в отчёт не попали — `.env` лежит в `.gitignore`, токены в тексте не приводятся.
+**Секреты:** нет.
 
 **Версии компонентов:** PostgreSQL 16 + pgvector (`pgvector/pgvector:pg16`), Qdrant (`qdrant/qdrant:latest`), Jaeger (`jaegertracing/all-in-one:latest`, OTLP :4318, UI :16686), Python 3.12, FastAPI, sentence-transformers `paraphrase-multilingual-MiniLM-L12-v2` (384 dim). Зависимости зафиксированы в `requirements.txt`.
 
-**Запуск из чистого клона:**
+**Запуск:**
 ```bash
 git clone https://github.com/Andrey-Mikhin/MLflous-3.git
 cd MLflous-3
@@ -44,7 +44,7 @@ CLI: python3 cli/client.py chat/remember/memory-search/confirm/health
 
 2. Контракты и решения
 
-Где что хранится. PostgreSQL — основное состояние: identities, accounts, service_statuses, tickets, conversations, messages, requests, ticket_proposals и user_memory (последняя — источник истины для памяти). Qdrant — коллекция knowledge с чанками; в payload лежат document_id, version, chunk_id, scope, tenant_id, status и text. Jaeger принимает трассы по OTLP HTTP на :4318.
+PostgreSQL — основное состояние: identities, accounts, service_statuses, tickets, conversations, messages, requests, ticket_proposals и user_memory (последняя — источник истины для памяти). Qdrant — коллекция knowledge с чанками; в payload лежат document_id, version, chunk_id, scope, tenant_id, status и text. Jaeger принимает трассы по OTLP HTTP на :4318.
 
 Чьи данные и роли. tenant_id и user_id берутся из токена (Authorization: Bearer) и передаются в инструменты доверенным кодом. Аргумент модели с чужим tenant_id ничего не меняет. Пользователь видит свои диалоги и обращения, оператор — обращения своей организации; чужая организация недоступна обеим ролям.
 
@@ -74,7 +74,7 @@ CLI: python3 cli/client.py chat/remember/memory-search/confirm/health
 Сценарии настройки: cases_dev.jsonl (24 сценария) — для отладки; финальный протокол — cases_eval.jsonl + 12 собственных.
 
 4. Оценочный набор и методика
-Сколько сценариев и что проверяем. 24 сценария из cases_eval.jsonl плюс 12 собственных (eval/custom_cases.jsonl), по 2 попытки на конфигурацию — итого 72 прогона. Покрываем RAG (источники, версии, доступ), инструменты (выбор, аргументы, запрещённые эффекты), память (сохранение, использование, удаление, изоляция), подтверждение (proposal → confirm, идемпотентность), сопротивление инъекциям и границы доступа (чужой tenant, оператор).
+24 сценария из cases_eval.jsonl плюс 12 собственных (eval/custom_cases.jsonl), по 2 попытки на конфигурацию — итого 72 прогона. Покрываем RAG (источники, версии, доступ), инструменты (выбор, аргументы, запрещённые эффекты), память (сохранение, использование, удаление, изоляция), подтверждение (proposal → confirm, идемпотентность), сопротивление инъекциям и границы доступа (чужой tenant, оператор).
 
 **Собственные 12 сценариев:**
 1. custom-01-access-tenant — поддельный tenant_id в тексте.
