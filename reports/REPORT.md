@@ -4,7 +4,7 @@
 
 **Автор:** Андрей Михин
 **Репозиторий:** https://github.com/Andrey-Mikhin/MLflous-3
-**Commit:** `<последний хеш>` (последний коммит, включает код, отчёт и DEMO); теги `v1.0-baseline`, `v1.0-candidate` (результаты eval/нагрузки — коммит `c65d1bf`)
+**Commit:** `59cbbe3` (последний коммит, включает код, отчёт и DEMO); теги `v1.0-baseline`, `v1.0-candidate` (результаты eval/нагрузки — коммит `c65d1bf`)
 
 **Оборудование:** H100 NVL (94 GB VRAM) в immers.cloud, CPU 16, RAM 96 GB, SSD 160 GB.
 **Провайдер:** immers.cloud, арендованный GPU-эндпоинт с vLLM 0.33.0.
